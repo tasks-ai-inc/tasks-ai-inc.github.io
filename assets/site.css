@@ -250,7 +250,7 @@ footer.site .base { border-top: 1px solid var(--band-rule); padding-top: 22px; d
 .h-ctas { display: flex; gap: 12px; flex-wrap: wrap }
 @media (max-width: 860px) { .h-sub { grid-template-columns: minmax(0, 1fr) } .h-hero { padding-block: 48px 28px } }
 
-.demo-band { padding-block: 24px 88px; background: linear-gradient(var(--paper) 0 30%, var(--sunk) 30% 100%) }
+.demo-band { padding-block: 40px 44px; background: var(--sunk) }
 .demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px }
 .demo-tabs button { font: 600 14px var(--body); color: var(--ink-2); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 16px 8px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px }
 .demo-tabs button b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); font-size: 12.5px }
@@ -374,7 +374,7 @@ button.b { cursor: pointer }
 
 /* ---------- Home v2: governance ---------- */
 .h-hero { padding-block: 72px 32px }
-.demo-band { padding-block: 16px 96px }
+.demo-band { padding-block: 40px 44px }
 .gov { padding-block: 48px 72px; background: var(--sunk); border-top: 1px solid var(--rule) }
 .gov-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 28px }
 .gov-head h2 { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -0.025em; font-weight: 700 }
@@ -506,7 +506,7 @@ footer.site .mark img { filter: none }
 .demo-tabs button { font-family: var(--body) }
 .demo-cap { font-family: var(--disp); font-weight: 700; font-size: 18px; letter-spacing: -0.015em }
 
-.teams { padding-block: 104px 24px }
+.teams { padding-block: 72px 24px }
 .teams h2 { font-size: clamp(30px, 4vw, 50px); margin-bottom: 40px }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink) }
 .team { padding: 22px 22px 22px 0; display: grid; gap: 8px; align-content: start }
@@ -639,7 +639,7 @@ footer.site .mark img { filter: none }
 @media (max-width: 860px) { .h-hero { padding-block: 24px 16px } }
 
 /* ---------- Home: the six obstacles ---------- */
-.obstacles { padding-block: 88px 8px }
+.obstacles { padding-block: 64px 8px }
 .obstacles h2 { font-size: clamp(28px, 3.6vw, 44px); margin-bottom: 32px }
 .obs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink) }
 .obs { padding: 20px 28px 22px 0; display: grid; gap: 6px; align-content: start }
