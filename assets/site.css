@@ -681,3 +681,4 @@ footer.site .mark img { filter: none }
 .pillar-go svg { width: 16px; height: 16px }
 .screens-solo { padding-block: 0 24px }
 @media (max-width: 860px) { .mark img { height: 40px } .bar .wrap { height: 64px } .nav.open { top: 64px } }
+@media (max-width: 560px) { .tr { min-width: 0; gap: 6px; padding: 9px 10px; font-size: 12px } .tr .tone { padding-inline: 6px } }
