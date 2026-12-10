@@ -1,7 +1,17 @@
 // Shared by every page: menu button, icons, reveal on scroll, governance scenes.
 (() => {
   const nav = document.getElementById("nav"), btn = document.getElementById("menu-btn");
-  if (nav && btn) btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
+  if (!nav || !btn) return;
+  const close = () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); });
+  // Choosing an item closes the menu; a link to the section already shown also scrolls to its top
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    close();
+    const h = a.getAttribute("href");
+    if (h && h[0] === "#" && (location.hash || "#home") === h) window.scrollTo(0, 0);
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  document.addEventListener("click", e => { if (!nav.contains(e.target) && !btn.contains(e.target)) close(); });
 })();
 
 // ---------- Governance scenes ----------

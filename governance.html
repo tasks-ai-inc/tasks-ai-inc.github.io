@@ -7,8 +7,8 @@
 <meta name="description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tasks.ai/governance.html">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#07080C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tasks.AI">
@@ -16,19 +16,26 @@
 <meta property="og:description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
 <meta property="og:url" content="https://tasks.ai/governance.html">
 <meta property="og:image" content="https://tasks.ai/assets/og-cover-adoption.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tasks.AI | Own your AI adoption. Governance and sovereignty for AI at work.">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Governance | Tasks.AI">
 <meta name="twitter:description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
 <meta name="twitter:image" content="https://tasks.ai/assets/og-cover-adoption.png">
+<meta name="twitter:image:alt" content="Tasks.AI | Own your AI adoption. Governance and sovereignty for AI at work.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://tasks.ai/governance.html#page", "name": "Governance | Tasks.AI", "url": "https://tasks.ai/governance.html", "description": "Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.", "isPartOf": {"@id": "https://tasks.ai/#website"}, "inLanguage": "en"}</script>
 <style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a>
+    <a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full_380.png" alt="Tasks.AI" width="380" height="120"></a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="/">Product</a>
       <a href="governance.html" aria-current="page">Governance</a>
@@ -40,7 +47,7 @@
       <a class="btn ghost" href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a>
       <a class="btn primary" href="/#access">Book a demo</a>
     </div>
-    <button class="btn ghost menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="btn ghost menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -168,8 +175,22 @@
   <section class="screens">
     <div class="wrap">
       <div class="screens-grid">
-        <figure class="shot"><div class="frame"><img src="assets/shots/02-asks-first.jpg" alt="A task asks before it reaches a site it does not list: allow the site, allow its domain, allow any site, or no" width="602" height="410" loading="lazy"></div><figcaption><b>It asks first.</b> A task asks before it reaches a site it does not list.</figcaption></figure>
-        <figure class="shot fade"><div class="frame"><img src="assets/shots/04-what-it-reported.jpg" alt="A finished run: what it reported, its duration and cost, next to its record" width="980" height="425" loading="lazy"></div><figcaption><b>Every run is on the record.</b> What it reported, how long it took, what it cost.</figcaption></figure>
+        <figure class="shot"><div class="mock" role="img" aria-label="A task asks before it reaches a site it does not list: allow the site, allow its domain, allow any site, or no">
+          <div class="mc-call"><div class="mc-head"><span class="mc-ic mc-ic-warn"><i data-lucide="circle-help"></i></span><span class="mc-call-t">Your call</span></div>
+            <p><b>Reach en.wikipedia.org? It is not one of this task's sites: allowed, it is added to the task, and its runs may reach it too.</b></p>
+            <div class="mc-opt"><span class="mc-radio"></span><span><b>Allow, and add en.wikipedia.org</b><small>en.wikipedia.org becomes one of this task's sites: its runs may reach it too.</small></span></div>
+            <div class="mc-opt"><span class="mc-radio"></span><span><b>Allow, and add *.wikipedia.org</b><small>*.wikipedia.org and every address under it become this task's sites.</small></span></div>
+            <div class="mc-opt"><span class="mc-radio"></span><span><b>Allow any site</b><small>Its runs may reach any site the project allows.</small></span></div>
+            <div class="mc-opt"><span class="mc-radio"></span><span><b>No</b><small>en.wikipedia.org is not reached, nor another way.</small></span></div>
+          </div>
+        </div><figcaption><b>It asks first.</b> A task asks before it reaches a site it does not list.</figcaption></figure>
+        <figure class="shot"><div class="mock" role="img" aria-label="A finished run: what it reported, how long it took and what it cost">
+          <div class="mc-run"><div><b>On Port of Antwerp</b><div class="mc-meta"><span class="mc-done">Done</span> started by you · 1 min ago · took 26 s · in the cloud · cost $0.1053, from credit</div></div><div class="mc-btns"><span class="mc-btn">Schedule…</span><span class="mc-btn">Ask for a change</span><span class="mc-btn pri">Run again</span></div></div>
+          <div class="mc-sec"><div class="mc-head"><span class="mc-ic"><i data-lucide="scroll-text"></i></span>What it reported</div>
+            <p>I wrote the five-line brief for the Port of Antwerp from its English Wikipedia page and attached it to this run for download. Nothing was sent to anyone.</p>
+            <ul><li><b>Where:</b> Antwerp, Belgium, on the Scheldt estuary, about 80 km inland.</li><li><b>How big:</b> The page gives no harbour or port area, so that line says so. It only notes that ships of more than 100,000 Gross Tons can reach the port.</li><li><b>Volume:</b> 286.9 million tonnes of cargo and 13.4 million TEU (containers) in 2023. 21,072 sea ships arrived that year.</li><li><b>Cargo:</b> Mostly containers (53.6% of sea cargo in 2012). The page also lists forest products, fruit juice, cars, plastic granulates, scrap and bulk gas. Inland barges carried 123.2 million tons in 2012.</li><li><b>Worth knowing:</b> In 2022 Antwerp and Zeebrugge agreed to merge, and the official name became "Port of Antwerp Bruges". The Kieldrecht Lock, opened in 2016, is the largest lock in the world.</li></ul>
+            <p>The only site I used was en.wikipedia.org.</p></div>
+        </div><figcaption><b>Every run is on the record.</b> What it reported, how long it took, what it cost.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -215,7 +236,7 @@
 <footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a><p>Teach once. Automate forever.</p></div>
+      <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full_380.png" alt="Tasks.AI" width="380" height="120"></a><p>Teach once. Automate forever.</p></div>
       <div><h4>Product</h4><a href="/">Overview</a><a href="governance.html">Governance</a><a href="sovereignty.html">Sovereignty</a><a href="/#pricing">Pricing</a><a href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a></div>
       <div><h4>Company</h4><a href="/#company">About and contact</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a></div>
@@ -224,7 +245,7 @@
   </div>
 </footer>
 
-<script src="assets/lucide.min.js"></script>
+<script src="assets/icons.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

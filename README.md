@@ -4,7 +4,7 @@ The pre-launch site for **Tasks.AI**. *Teach once. Automate forever.*
 
 ## Stack
 
-Static site on **GitHub Pages** at the custom domain `tasks.ai`. `index.html` is a single hand-written page (Claude Design export "Draft 2 Website", with the SEO head added): hash-routed sections (`#home`, `#pricing`, `#company`, `#access`), and two real pages, `governance.html` and `sovereignty.html`, so they can be indexed, plain CSS and JavaScript, icons from `assets/lucide.min.js` (lucide 0.460.0, vendored so that no third-party script is loaded). Fonts come from Google Fonts. `privacy.html` is the privacy policy in force, the only legal page on the site (the footer links to it); it is the older Design Components page and still uses `support.js`. Terms, refunds and subprocessors drafts from Draft 2 were left out until they are reviewed.
+Static site on **GitHub Pages** at the custom domain `tasks.ai`. `index.html` is a single hand-written page (Claude Design export "Draft 2 Website", with the SEO head added): hash-routed sections (`#home`, `#pricing`, `#company`, `#access`), and two real pages, `governance.html` and `sovereignty.html`, so they can be indexed, plain CSS and JavaScript, icons from `assets/icons.js` (the 36 icons the pages use, from lucide 0.460.0, ISC license; no third-party script is loaded). Fonts come from Google Fonts. `privacy.html` is the privacy policy in force, the only legal page on the site (the footer links to it); it is the older Design Components page and still uses `support.js`. Terms, refunds and subprocessors drafts from Draft 2 were left out until they are reviewed.
 
 ## Structure
 
