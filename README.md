@@ -31,6 +31,10 @@ Served by GitHub Pages from this org-root repo, on the custom domain **https://t
 
 Edit `index.html` directly. It was exported from the Claude Design file "Draft 2 Website" with the SEO head (title, description, canonical, Open Graph, Twitter, JSON-LD) added by hand; a re-export needs that head and the local `assets/lucide.min.js` script tag re-applied.
 
+## Cache
+
+GitHub Pages tells browsers to keep every file for 10 minutes, so a phone can show a new page with an old style sheet. The pages therefore load `assets/site.css`, `assets/icons.js` and `assets/site.js` with a version in the address (`?v=20261210`): change that date in all four pages whenever one of those three files changes.
+
 ## Calls to action
 
 "Book a demo" opens a form that builds a `mailto:contact@tasks.ai` message; nothing is stored. "Sign in" links to `https://app.tasks.ai`. The earlier lead form and its Google Apps Script backend are gone; `google-apps-script.gs` stays local and unpublished.
