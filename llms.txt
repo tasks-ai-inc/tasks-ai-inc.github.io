@@ -1,27 +1,27 @@
 # Tasks.AI
 
-> Teach once. Automate forever. Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they would show a colleague.
+> Teach once. Automate forever. Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.
 
 ## What it is
-- Each person teaches a job once, and it becomes work the company owns, versioned and runnable.
-- Structure: tasks, then skills, then actions, all reusable.
-- Runtime: a local agent that runs as you, or a disposable cloud microVM.
-- Trace: every step of a run is logged, with no black box.
-- For teams that spend hours every week on the same browser chores (reports, reconciliations, copy-paste between systems): you show Tasks.AI how you do one, once, and from then on it does it on your real accounts and tells you when it is done.
-- For executives: the way your people do the work is captured, turned into a digital workforce the company owns, and governed like any other asset (who may use it, which version is live, where it runs, what it costs).
+- A task is a job a person teaches once; it becomes work the company owns, with an owner, versions and a record of every run.
+- Runs happen on an employee's own computer, as them, or on a fresh cloud machine for each run.
+- Controls: roles (Admin, Builder, Runner), per-task access, change requests, an audit trail, and budgets per organization, project and person.
+- AI is billed at cost, with no markup, on top of a platform fee and seats. People who already have a Claude plan can run tasks on it.
 
-## Pages
-The landing page at https://tasks.ai/ has three versions of the same message, one for each reader: a builder (https://tasks.ai/builder.html), a team lead (https://tasks.ai/team-lead.html) and an executive (https://tasks.ai/executive.html). The address https://tasks.ai/ shows one of them, and every other address on the site redirects to it.
+## Pages (one page, sections by address fragment)
+- https://tasks.ai/ : overview
+- https://tasks.ai/#pricing : plans and seats
+- https://tasks.ai/#security : where a run happens, data, access
+- https://tasks.ai/#company : contact and legal entity
+- https://tasks.ai/#subprocessors : services that process data on our behalf
 
 ## Status
-Pre-launch, early access. Backed by a filed provisional patent (priority date January 23, 2026).
-
-## Early access
-https://dev.app.tasks.ai/
+Backed by a filed provisional patent (priority date January 23, 2026). Terms, refund policy and the updated privacy policy on the site are drafts for legal review; the policy in force is https://tasks.ai/privacy.html.
 
 ## Privacy
 Policy: https://tasks.ai/privacy.html
 
 ## Links
 - Site: https://tasks.ai/
+- App: https://app.tasks.ai
 - Contact: contact@tasks.ai

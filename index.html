@@ -2,67 +2,1623 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tasks.AI — Teach once. Automate forever.</title>
-<meta name="description" content="Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they'd show a colleague.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasks.AI | Teach once. Automate forever.</title>
+<meta name="description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tasks.ai/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta name="theme-color" content="#07080C">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tasks.AI">
-<meta property="og:title" content="Tasks.AI — Teach once. Automate forever.">
-<meta property="og:description" content="Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they'd show a colleague.">
+<meta property="og:title" content="Tasks.AI | Teach once. Automate forever.">
+<meta property="og:description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
 <meta property="og:url" content="https://tasks.ai/">
 <meta property="og:image" content="https://tasks.ai/assets/og-cover-launch.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tasks.AI — Teach once. Automate forever.">
-<meta name="twitter:description" content="Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they'd show a colleague.">
+<meta name="twitter:title" content="Tasks.AI | Teach once. Automate forever.">
+<meta name="twitter:description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
 <meta name="twitter:image" content="https://tasks.ai/assets/og-cover-launch.png">
 <link rel="alternate" type="text/plain" href="https://tasks.ai/llms.txt" title="llms.txt">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://tasks.ai/#org","name":"Tasks.AI","url":"https://tasks.ai/","logo":"https://tasks.ai/assets/logo_full.png","description":"Tasks.AI is the enterprise platform that puts AI to work for your teams."},
-{"@type":"WebSite","@id":"https://tasks.ai/#website","name":"Tasks.AI","url":"https://tasks.ai/","publisher":{"@id":"https://tasks.ai/#org"},"description":"Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they'd show a colleague.","inLanguage":"en"}
+{"@type":"Organization","@id":"https://tasks.ai/#org","name":"Tasks.AI","url":"https://tasks.ai/","logo":"https://tasks.ai/assets/logo_full.png","description":"Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era."},
+{"@type":"WebSite","@id":"https://tasks.ai/#website","name":"Tasks.AI","url":"https://tasks.ai/","publisher":{"@id":"https://tasks.ai/#org"},"description":"Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.","inLanguage":"en"}
 ]}
 </script>
-<style>html,body{margin:0;background:#07080C;color:#E8EAF0;font-family:system-ui,sans-serif}</style>
-<script>
-/* Three audience versions of the landing page (builder, team lead, executive).
-   Each visit to "/" shows a different one from the last visit on this browser,
-   and the "I'm ..." selector on each page links to a fixed version.
-   The Design Components runtime (support.js) re-reads location.href right after
-   it renders and swaps in whatever <x-dc> template that response holds. While
-   it starts, the address is therefore the version's own, never "/": a cached
-   copy of an older landing page at "/" must not be able to replace the page.
-   The address goes back to "/" once the page has loaded. */
-(function () {
-  var versions = ['builder', 'team-lead', 'executive'];
-  var last = null;
-  try { last = localStorage.getItem('tasksai-landing'); } catch (e) {}
-  var pool = versions.filter(function (v) { return v !== last; });
-  var pick = pool[Math.floor(Math.random() * pool.length)];
-  try { localStorage.setItem('tasksai-landing', pick); } catch (e) {}
-  fetch('/' + pick + '.html', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
-    .then(function (html) {
-      history.replaceState(null, '', '/' + pick + '.html');
-      document.open(); document.write(html); document.close();
-      window.addEventListener('load', function () { history.replaceState(null, '', '/'); });
-    })
-    .catch(function () { location.replace('/builder.html'); });
-})();
-</script>
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one site, hash-routed pages; a sticky bar, wide editorial bands, a run trace as the signature object. */
+/* Tokens: the Tasks.ai app's own (apps/ui/src/styles.css): IBM Plex, brand #3453a6, the app's dark chrome as the dark band. */
+:root {
+  --paper: #F6F7FB; --panel: #ffffff; --sunk: #ECEEF6; --rule: #E1E4EF;
+  --ink: #111428; --ink-2: #4B5068; --ink-3: #646A82;
+  --brand: #5B6CFA; --brand-hover: #4757E6; --brand-text: #4553DB; --brand-soft: #EEF0FF; --cyan: #0E9FCC; --violet: #8F3FD8; --grad: linear-gradient(90deg,#38C6F4,#687BFA 55%,#A857F2);
+  --ok: #1f7a4d; --ok-soft: #e8f5ee; --wait: #8a5a0b; --wait-soft: #fdf3e1; --control-line: #7c8797;
+  --band: #07080C; --band-ink: #E8EAF0; --band-dim: #AEB6C8; --band-rule: #2E3446; --band-accent: #9AA8FF;
+  --shadow: 0 8px 24px rgba(17,20,40,.12), 0 0 0 1px rgba(17,20,40,.04);
+  --disp: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --max: 1160px; --control-h: 34px; --r-lg: 10px; --r-md: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #07080C; --panel: #0F1118; --sunk: #0B0D13; --rule: #232736;
+  --ink: #E8EAF0; --ink-2: #B4BBCC; --ink-3: #98A0B5;
+  --brand: #687BFA; --brand-hover: #7A8BFF; --brand-text: #9AA8FF; --brand-soft: #1B2046; --cyan: #38C6F4; --violet: #B67BF5; --grad: linear-gradient(90deg,#38C6F4,#687BFA 55%,#A857F2);
+  --ok: #5cc796; --ok-soft: #12291f; --wait: #e5b14e; --wait-soft: #2c2210; --control-line: #77828f;
+  --band: #07080C; --band-ink: #E8EAF0; --band-dim: #AEB6C8; --band-rule: #2E3446; --band-accent: #9AA8FF;
+  --shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #07080C; --panel: #0F1118; --sunk: #0B0D13; --rule: #232736;
+  --ink: #E8EAF0; --ink-2: #B4BBCC; --ink-3: #98A0B5;
+  --brand: #687BFA; --brand-hover: #7A8BFF; --brand-text: #9AA8FF; --brand-soft: #1B2046; --cyan: #38C6F4; --violet: #B67BF5; --grad: linear-gradient(90deg,#38C6F4,#687BFA 55%,#A857F2);
+  --ok: #5cc796; --ok-soft: #12291f; --wait: #e5b14e; --wait-soft: #2c2210; --control-line: #77828f;
+  --band: #07080C; --band-ink: #E8EAF0; --band-dim: #AEB6C8; --band-rule: #2E3446; --band-accent: #9AA8FF;
+  --shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper) }
+a { color: var(--brand-text); text-decoration: none }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; border-radius: 4px }
+h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.015em; line-height: 1.12 }
+p { margin: 0 }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.eyebrow { font-family: var(--body); font-weight: 600; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--brand-text) }
+.lead { font-size: 19px; color: var(--ink-2); max-width: 60ch }
+.muted { color: var(--ink-3) }
+code, .mono { font-family: var(--mono) }
+
+/* Bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule) }
+.bar .wrap { display: flex; align-items: center; gap: 28px; height: 64px }
+.mark { font-family: var(--disp); font-weight: 700; font-size: 21px; color: var(--ink); letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 1px }
+.mark:hover { text-decoration: none }
+.mark i { font-style: normal; color: var(--brand-text) }
+.nav { display: flex; gap: 22px; flex: 1 }
+.nav a { color: var(--ink-2); font-weight: 500; font-size: 15px }
+.nav a[aria-current="page"] { color: var(--ink) }
+.nav a:hover { color: var(--ink); text-decoration: none }
+.bar .actions { display: flex; gap: 10px; align-items: center }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px var(--body); height: var(--control-h); padding: 0 16px; border-radius: var(--r-md); border: 1px solid transparent; cursor: pointer; white-space: nowrap }
+.btn:hover { text-decoration: none }
+.btn.primary { background: var(--brand); color: #fff }
+.btn.primary:hover { background: var(--brand-hover); color: #fff }
+.btn.ghost { border-color: var(--control-line); color: var(--ink); background: var(--panel) }
+.btn.ghost:hover { border-color: var(--ink-3) }
+.btn.big { height: 44px; padding: 0 22px; font-size: 15px }
+.menu-btn { display: none }
+@media (max-width: 860px) {
+  .nav { display: none }
+  .bar .actions .ghost { display: none }
+  .menu-btn { display: inline-flex; margin-left: auto }
+  .bar .wrap { gap: 12px }
+  .nav.open { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule);
+    padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+  .nav.open a { padding-block: 12px; border-top: 1px solid var(--rule) }
+}
+
+/* Views */
+[data-view] { display: none }
+[data-view].on { display: block }
+section.band { padding-block: 96px }
+section.band.tight { padding-block: 64px }
+.band.dark { background: var(--band); color: var(--band-ink) }
+.band.dark .lead, .band.dark .muted { color: var(--band-dim) }
+.band.dark .eyebrow { color: var(--band-accent) }
+.band.sunk { background: var(--sunk) }
+.sec-head { display: grid; gap: 14px; margin-bottom: 48px; max-width: 760px }
+.sec-head h2 { font-size: clamp(30px, 4.2vw, 46px) }
+
+/* Hero */
+.hero { padding-block: 72px 88px; overflow: hidden }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center }
+.hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700 }
+.hero h1 .g { color: var(--brand-text) }
+.hero .copy { display: grid; gap: 26px }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.hero .fine { font-size: 14px; color: var(--ink-3) }
+@media (max-width: 920px) { .hero .wrap { grid-template-columns: minmax(0, 1fr) } .hero { padding-block: 48px 64px } }
+
+/* The run trace: the signature object */
+.trace { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; font-size: 14px }
+.trace-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rule) }
+.trace-top b { font-family: var(--disp); font-size: 15px }
+.trace-top .where { font-family: var(--mono); font-size: 12px; color: var(--ink-3) }
+.runs { display: grid }
+.run { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 14px 18px; border-bottom: 1px solid var(--rule) }
+.run .t { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 1px }
+.run .what b { display: block; font-weight: 600 }
+.run .what span { color: var(--ink-3); font-size: 13px }
+.st { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; white-space: nowrap }
+.st.ok { background: var(--ok-soft); color: var(--ok) }
+.st.wait { background: var(--wait-soft); color: var(--wait) }
+.steps { padding: 14px 18px 4px 82px; display: grid; gap: 8px; background: var(--sunk); border-bottom: 1px solid var(--rule) }
+.step { display: flex; gap: 10px; align-items: baseline; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2) }
+.step::before { content: "✓"; color: var(--ok); font-weight: 600 }
+.step.ask::before { content: "?"; color: var(--wait) }
+.ask-box { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--wait); border-radius: 10px; background: var(--panel); font-family: var(--body); font-size: 13px; color: var(--ink) ; display: grid; gap: 8px }
+.ask-box .row { display: flex; gap: 8px; flex-wrap: wrap }
+.ask-box .mini { font: 600 12px var(--body); border-radius: 8px; padding: 5px 10px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink) }
+.ask-box .mini.yes { background: var(--brand); color: #fff; border-color: var(--brand) }
+.trace-foot { padding: 12px 18px; font-size: 13px; color: var(--ink-2); display: flex; gap: 10px; align-items: center }
+@media (max-width: 520px) { .steps { padding-left: 18px } .run { grid-template-columns: 44px minmax(0, 1fr) } .run .st { grid-column: 2; justify-self: start } }
+@keyframes rise { from { opacity: 0.35; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.anim > * { animation: rise 0.6s ease both }
+.anim > *:nth-child(2) { animation-delay: 0.25s } .anim > *:nth-child(3) { animation-delay: 0.5s } .anim > *:nth-child(4) { animation-delay: 0.75s } .anim > *:nth-child(5) { animation-delay: 1s }
+
+/* Strips and grids */
+.proof { border-block: 1px solid var(--rule); padding-block: 22px }
+.proof .wrap { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; color: var(--ink-2); font-size: 14.5px }
+.proof b { color: var(--ink); font-weight: 600 }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
+.flow > div { padding: 30px 28px; display: grid; gap: 12px; align-content: start; border-left: 1px solid var(--rule) }
+.flow > div:first-child { border-left: 0 }
+.flow .n { font-family: var(--mono); font-size: 13px; color: var(--brand-text) }
+.flow h3 { font-size: 23px }
+.flow p { color: var(--ink-2) }
+.flow .ex { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); border-top: 1px dashed var(--rule); padding-top: 12px; margin-top: 4px }
+@media (max-width: 820px) { .flow { grid-template-columns: minmax(0, 1fr) } .flow > div { border-left: 0; border-top: 1px solid var(--rule) } .flow > div:first-child { border-top: 0 } }
+
+.aud-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--band-rule); border-radius: 12px; margin-bottom: 36px; flex-wrap: wrap }
+.aud-tabs button { font: 600 14.5px var(--body); color: var(--band-dim); background: transparent; border: 0; padding: 9px 16px; border-radius: 9px; cursor: pointer }
+.aud-tabs button[aria-selected="true"] { background: var(--band-ink); color: var(--band) }
+.aud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start }
+.aud h3 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 18px }
+.aud ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
+.aud li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--band-ink) }
+.aud li::before { content: ""; width: 10px; height: 10px; margin-top: 8px; border-radius: 3px; background: var(--band-accent) }
+.aud li span { color: var(--band-dim) }
+.quote-card { border: 1px solid var(--band-rule); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 16px; background: color-mix(in srgb, var(--band-ink) 4%, transparent) }
+.quote-card .big { font-family: var(--disp); font-size: 26px; line-height: 1.2; letter-spacing: -0.015em }
+@media (max-width: 820px) { .aud { grid-template-columns: minmax(0, 1fr) } }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+@media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: minmax(0, 1fr) } }
+.tile { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 26px; display: grid; gap: 10px; align-content: start }
+.tile h3 { font-size: 20px }
+.tile p { color: var(--ink-2) }
+.tile .k { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase }
+.tag-soon { font-family: var(--mono); font-size: 11px; color: var(--wait); background: var(--wait-soft); padding: 2px 7px; border-radius: 999px; margin-left: 6px; letter-spacing: 0.04em; vertical-align: 2px }
+
+.cta-band { text-align: left }
+.cta-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px }
+.cta-band h2 { font-size: clamp(32px, 4.6vw, 54px); max-width: 16ch }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 1040px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 600px) { .plans { grid-template-columns: minmax(0, 1fr) } }
+.plan { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 26px; display: flex; flex-direction: column; gap: 16px }
+.plan.hl { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset }
+.plan .who { color: var(--ink-3); font-size: 14px; min-height: 44px }
+.plan .price { font-family: var(--disp); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums }
+.plan .price small { font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--ink-3); letter-spacing: 0 }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--ink-2); flex: 1 }
+.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px }
+.plan li::before { content: "✓"; color: var(--ok); font-weight: 600 }
+.plan li.no { color: var(--ink-3) }
+.plan li.no::before { content: "–"; color: var(--ink-3) }
+.plan .flag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; color: var(--brand-text); text-transform: uppercase }
+.formula { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
+.formula > div { padding: 24px; border-left: 1px solid var(--rule); display: grid; gap: 8px; align-content: start }
+.formula > div:first-child { border-left: 0 }
+.formula .v { font-family: var(--disp); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums }
+@media (max-width: 760px) { .formula { grid-template-columns: minmax(0, 1fr) } .formula > div { border-left: 0; border-top: 1px solid var(--rule) } .formula > div:first-child { border-top: 0 } }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 28px }
+.calc label { display: grid; gap: 6px; font-weight: 600; font-size: 14.5px }
+.calc .inputs { display: grid; gap: 18px }
+.calc input[type="number"], .calc select { font: 500 16px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; width: 100%; font-variant-numeric: tabular-nums }
+.calc .hint { font-weight: 400; color: var(--ink-3); font-size: 13px }
+.calc .out { background: var(--sunk); border-radius: 12px; padding: 22px; display: grid; gap: 10px; align-content: start }
+.calc .line { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2) }
+.calc .total { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 4px; font-family: var(--disp); font-size: 30px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+.calc .total small { font-family: var(--body); font-size: 13px; color: var(--ink-3); font-weight: 400 }
+.calc .warn { color: var(--wait); font-size: 13.5px }
+@media (max-width: 760px) { .calc { grid-template-columns: minmax(0, 1fr) } }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--panel) }
+table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px }
+table.cmp th, table.cmp td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums }
+table.cmp thead th { font-family: var(--disp); font-size: 15px; background: var(--sunk) }
+table.cmp tbody tr:last-child td, table.cmp tbody tr:last-child th { border-bottom: 0 }
+table.cmp th[scope="row"] { font-weight: 500; color: var(--ink-2) }
+
+/* FAQ */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--rule) }
+.faq details { border-bottom: 1px solid var(--rule); padding-block: 18px }
+.faq summary { cursor: pointer; font-family: var(--disp); font-size: 19px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; color: var(--ink-3); font-weight: 400 }
+.faq details[open] summary::after { content: "–" }
+.faq details p { color: var(--ink-2); margin-top: 10px; max-width: 70ch }
+
+/* Docs (legal) */
+.doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-block: 56px 96px }
+.doc nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 88px); align-self: start; display: grid; gap: 6px; font-size: 14.5px }
+.doc nav a { color: var(--ink-2) }
+.doc nav a[aria-current="page"] { color: var(--ink); font-weight: 600 }
+.doc article { max-width: 72ch; display: grid; gap: 18px }
+.doc article h1 { font-size: clamp(34px, 4.6vw, 48px) }
+.doc article h2 { font-size: 22px; margin-top: 18px }
+.doc article p, .doc article li { color: var(--ink-2) }
+.doc article ul { margin: 0; padding-left: 20px; display: grid; gap: 6px }
+.doc .meta { font-family: var(--mono); font-size: 13px; color: var(--ink-3) }
+.draft { border: 1px dashed var(--wait); background: var(--wait-soft); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14.5px }
+.fill { background: var(--wait-soft); color: var(--wait); border-radius: 4px; padding: 0 4px; font-family: var(--mono); font-size: 0.9em }
+table.sub { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px }
+table.sub th, table.sub td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top }
+table.sub th { font-family: var(--disp); background: var(--sunk) }
+@media (max-width: 820px) { .doc { grid-template-columns: minmax(0, 1fr); gap: 24px } .doc nav { position: static; display: flex; flex-wrap: wrap; gap: 8px 16px } }
+
+/* Footer */
+footer.site { background: var(--band); color: var(--band-dim); padding-block: 64px 40px; font-size: 14.5px }
+footer.site .wrap { display: grid; gap: 40px }
+footer.site .cols { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 32px }
+footer.site h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink); margin-bottom: 12px; font-weight: 500 }
+footer.site a { color: var(--band-dim); display: block; padding-block: 3px }
+footer.site a:hover { color: var(--band-ink); text-decoration: none }
+footer.site .mark { color: var(--band-ink) }
+footer.site .base { border-top: 1px solid var(--band-rule); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 13px }
+@media (max-width: 760px) { footer.site .cols { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.copy-row { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap }
+.copy-btn { font: 600 12.5px var(--body); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer }
+
+/* ---------- Home ---------- */
+.h-hero { padding-block: 80px 40px }
+.h-kicker { font-size: 14px; font-weight: 600; color: var(--brand-text); margin-bottom: 22px }
+.h-title { font-size: clamp(36px, 5.4vw, 68px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; max-width: 20ch }
+.h-title span { color: var(--ink-3); font-weight: 600 }
+.h-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; margin-top: 32px }
+.h-sub p { font-size: 18.5px; color: var(--ink-2); max-width: 58ch }
+.h-ctas { display: flex; gap: 12px; flex-wrap: wrap }
+@media (max-width: 860px) { .h-sub { grid-template-columns: minmax(0, 1fr) } .h-hero { padding-block: 48px 28px } }
+
+.demo-band { padding-block: 24px 88px; background: linear-gradient(var(--paper) 0 30%, var(--sunk) 30% 100%) }
+.demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px }
+.demo-tabs button { font: 600 14px var(--body); color: var(--ink-2); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 16px 8px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px }
+.demo-tabs button b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); font-size: 12.5px }
+.demo-tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset }
+.demo-tabs button[aria-selected="true"] b { background: var(--brand); color: #fff }
+
+/* The app, recreated at small scale */
+.app { border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper); box-shadow: var(--shadow); font-size: 13px; line-height: 1.45 }
+.app-top { background: #131820; color: #e6eaf0; height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 12px; font-size: 12.5px }
+.app-top .org { display: inline-flex; gap: 8px; align-items: center; color: #aeb8c6 }
+.app-top .org i { font-style: normal; width: 24px; height: 24px; border-radius: 6px; background: #3453a6; color: #fff; display: grid; place-items: center; font-weight: 700 }
+.app-top .crumb { color: #aeb8c6 } .app-top .crumb em { font-style: normal; color: #5c6778; margin: 0 4px } .app-top .crumb b { color: #fff; font-weight: 600 }
+.top-r { margin-left: auto; display: flex; gap: 8px }
+.pill-dark { border: 1px solid #3e4a5c; border-radius: 999px; padding: 3px 10px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--ink-3) }
+.dot.ok { background: #3db27a } .dot.wait { background: #e5b14e }
+.app-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 440px }
+.rail { border-right: 1px solid var(--rule); padding: 10px; display: flex; flex-direction: column; gap: 2px; background: var(--panel) }
+.rail .launch { background: #3453a6; color: #fff; font-weight: 600; border-radius: 6px; padding: 7px 10px; margin-bottom: 8px }
+.rail .grp { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 10px 4px 2px }
+.rail .ri { display: flex; justify-content: space-between; padding: 5px 8px; border-radius: 6px; color: var(--ink-2) }
+.rail .ri em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3) }
+.rail .ri.on { background: var(--brand-soft); color: var(--brand-text); font-weight: 600 }
+.stage { padding: 18px 22px; min-width: 0; background: var(--paper) }
+.pane-main { display: grid; gap: 10px; animation: fadein .35s ease both }
+@keyframes fadein { from { opacity: .3; transform: translateY(4px) } to { opacity: 1; transform: none } }
+.back { color: var(--brand-text); font-size: 12.5px }
+.pg { font-size: 20px; font-weight: 700 }
+.sub { color: var(--ink-3); font-size: 12.5px }
+.tone { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-text) }
+.tone.hold { background: var(--wait-soft); color: var(--wait) }
+.tone.ok { background: var(--ok-soft); color: var(--ok) }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0 }
+.lblc { font-weight: 600; font-size: 13px }
+.steps-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink) }
+.steps-list li { opacity: 1; transition: opacity .3s }
+.steps-list li.pending { opacity: .15 }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--rule); padding-top: 10px }
+.facts div { display: grid } .facts span { font-size: 11px; color: var(--ink-3) } .facts b { font-weight: 500 }
+.btns, .ask-btns { display: flex; gap: 8px; flex-wrap: wrap }
+.b { font: 600 12.5px var(--body); height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--control-line); background: var(--panel); color: var(--ink); display: inline-flex; align-items: center; cursor: default }
+button.b { cursor: pointer }
+.b.pri { background: #3453a6; border-color: #3453a6; color: #fff }
+.rec { list-style: none; margin: 0; padding: 0; display: grid }
+.rec li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--rule); transition: opacity .3s }
+.rec li:first-child { border-top: 0 }
+.rec li em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ok); white-space: nowrap }
+.rec li.wait em { color: var(--wait) }
+.rec li.pending { opacity: .2 }
+.claim { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--rule); padding-top: 10px }
+.claim span { display: block; font-size: 11px; color: var(--ink-3) } .claim b { font-weight: 600 }
+.claim .bad { color: var(--wait) } .claim .good { color: var(--ok) }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.k { gap: 4px } .k span { color: var(--ink-3); font-size: 12px } .k b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums } .k b small { font-size: 12px; color: var(--ink-3); font-weight: 400 }
+.k em { font-style: normal; font-size: 11.5px; color: var(--ink-3) }
+.spark { width: 100%; height: 28px } .spark polyline { fill: none; stroke: var(--brand-text); stroke-width: 2 }
+.meter { height: 6px; border-radius: 999px; background: var(--sunk); overflow: hidden } .meter i { display: block; height: 100%; background: var(--brand-text); border-radius: 999px }
+.hbars { display: grid; gap: 8px }
+.hbars div { display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; gap: 10px; align-items: center }
+.hbars i { display: block; height: 10px; width: var(--w); background: var(--brand-text); border-radius: 3px; opacity: .85 }
+.hbars b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500 }
+.convo { border-left: 1px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; padding: 12px; gap: 10px; min-width: 0 }
+.convo-head { display: grid; border-bottom: 1px solid var(--rule); padding-bottom: 8px } .convo-head span { color: var(--ink-3); font-size: 11.5px }
+.msgs { display: flex; flex-direction: column; gap: 8px; flex: 1 }
+.msg { border-radius: 10px; padding: 8px 10px; max-width: 92%; animation: fadein .3s ease both }
+.msg.me { align-self: flex-end; background: var(--brand-soft); color: var(--ink) }
+.msg.it { align-self: flex-start; background: var(--sunk) }
+.msg .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px }
+.msg .chips span { border: 1px solid var(--control-line); border-radius: 999px; padding: 1px 8px; font-size: 11.5px; background: var(--panel) }
+.ask { border: 1px solid var(--wait); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; animation: fadein .3s ease both }
+.lblw { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--wait) }
+.input { border: 1px solid var(--brand-text); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); min-height: 38px }
+.input #typing.live { color: var(--ink) }
+.input .send { font-weight: 600; color: var(--ink-3) }
+@media (max-width: 980px) { .app-body { grid-template-columns: minmax(0, 1fr) 280px } .rail { display: none } }
+@media (max-width: 680px) { .app-body { grid-template-columns: minmax(0, 1fr) } .convo { border-left: 0; border-top: 1px solid var(--rule) } .top-r .pill-dark:nth-child(2) { display: none } .kpis { grid-template-columns: minmax(0, 1fr) } .claim { grid-template-columns: minmax(0, 1fr) } .app-top .crumb { display: none } }
+.demo-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 14px; font-size: 14px; color: var(--ink-3) }
+.demo-cap { color: var(--ink); font-weight: 500 }
+.linkish { font: inherit; color: var(--brand-text); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline }
+
+.h-problem { padding-block: 104px 88px }
+.h-problem h2 { font-size: clamp(28px, 3.8vw, 46px); max-width: 26ch; letter-spacing: -0.02em }
+.h-problem h2 span { color: var(--ink-3) }
+.pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; border-top: 1px solid var(--ink); padding-top: 22px }
+.pains p { color: var(--ink-2) } .pains b { color: var(--ink); display: block; font-size: 18px; margin-bottom: 6px }
+@media (max-width: 820px) { .pains { grid-template-columns: minmax(0, 1fr); gap: 22px } }
+
+.h-grid { background: #131820; color: #e6eaf0; padding-block: 104px }
+.h-grid .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center }
+.year { font-family: var(--mono); font-size: 15px; color: #8fb0ff; margin-bottom: 14px }
+.grid-copy h2 { font-size: clamp(30px, 3.8vw, 46px); color: #fff; margin-bottom: 20px }
+.grid-copy p { color: #aeb8c6; font-size: 18px } .grid-copy b { color: #fff }
+.grid-map { display: grid; grid-template-columns: minmax(0, .8fr) 28px minmax(0, 1.4fr) 28px minmax(0, .8fr); align-items: center }
+.gm-col { display: grid; gap: 8px }
+.gm-h { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #77828f; margin-bottom: 4px }
+.gm-node { border: 1px solid #3e4a5c; border-radius: 8px; padding: 9px 12px; font-size: 14px; color: #c9d2de }
+.gm-node.core { border-color: #3453a6; background: #1a2440; color: #b9cbf0 } .gm-node.core b { display: block; color: #fff }
+.gm-wire { height: 2px; background: repeating-linear-gradient(90deg, #8fb0ff 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: flow 1.2s linear infinite }
+@keyframes flow { to { background-position: 24px 0 } }
+@media (max-width: 900px) { .h-grid .wrap { grid-template-columns: minmax(0, 1fr) } .grid-map { grid-template-columns: minmax(0, 1fr) } .gm-wire { width: 2px; height: 22px; justify-self: center; background: repeating-linear-gradient(180deg, #8fb0ff 0 6px, transparent 6px 12px) } }
+
+.h-how { padding-block: 104px 56px }
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 36px; border-top: 1px solid var(--rule) }
+.how:first-child { border-top: 0 }
+.how-t h3 { font-size: clamp(30px, 3.4vw, 42px); margin-bottom: 12px }
+.how-t p { color: var(--ink-2); font-size: 18px; max-width: 46ch }
+.how-v { background: var(--sunk); border-radius: 12px; padding: 32px; display: grid; place-items: center }
+.mini-chat, .mini-ask, .mini-budget { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 10px; width: 100%; max-width: 420px; font-size: 14px; box-shadow: var(--shadow) }
+.mini-chat p { border-radius: 10px; padding: 9px 12px } .mini-chat .me { background: var(--brand-soft); margin-left: 32px } .mini-chat .it { background: var(--sunk); margin-right: 32px }
+.mini-ask { border-color: var(--wait) }
+.mb-row { display: flex; justify-content: space-between; gap: 10px } .mb-row b { font-variant-numeric: tabular-nums }
+.mb-note { font-size: 13px; color: var(--wait); display: flex; gap: 8px; align-items: center }
+@media (max-width: 820px) { .how { grid-template-columns: minmax(0, 1fr); gap: 20px } }
+
+.h-purpose { padding-block: 72px; border-block: 1px solid var(--rule) }
+.h-purpose p { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; letter-spacing: -0.01em; max-width: 34ch; line-height: 1.3 }
+.h-purpose span { display: block; margin-top: 18px; color: var(--ink-3); font-size: 14px }
+.h-end { padding-block: 96px }
+.h-end .wrap { display: grid; gap: 20px; justify-items: start }
+.h-end h2 { font-size: clamp(32px, 4.4vw, 52px) }
+
+/* ---------- Home v2: governance ---------- */
+.h-hero { padding-block: 72px 32px }
+.demo-band { padding-block: 16px 96px }
+.gov { padding-block: 104px; background: var(--sunk); border-top: 1px solid var(--rule) }
+.gov-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 44px }
+.gov-head h2 { font-size: clamp(32px, 4.4vw, 54px); letter-spacing: -0.025em; font-weight: 700 }
+.gov-head p { color: var(--ink-2); font-size: 18px; max-width: 48ch }
+@media (max-width: 860px) { .gov-head { grid-template-columns: minmax(0, 1fr); gap: 16px } }
+.gov-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; align-items: start }
+@media (max-width: 920px) { .gov-grid { grid-template-columns: minmax(0, 1fr) } }
+.gov-list { display: grid; gap: 4px }
+.gov-list button { text-align: left; font: inherit; color: var(--ink-2); background: transparent; border: 0; border-left: 3px solid var(--rule); padding: 12px 16px; cursor: pointer; display: grid; gap: 4px }
+.gov-list button b { color: var(--ink); font-size: 17px }
+.gov-list button span { font-size: 14.5px; display: none }
+.gov-list button[aria-selected="true"] { border-left-color: var(--brand); background: var(--panel) }
+.gov-list button[aria-selected="true"] span { display: block }
+.gov-app { min-height: 470px }
+.gov-stage { padding: 20px 24px }
+.gov-foot { margin-top: 16px; color: var(--ink-3); font-size: 14px }
+.tbl { padding: 0; gap: 0; overflow-x: auto }
+.tr { display: grid; grid-template-columns: 1.3fr .8fr .8fr 1.4fr; gap: 10px; padding: 9px 14px; border-top: 1px solid var(--rule); align-items: center; min-width: 440px }
+.tr.two { grid-template-columns: 1fr 1fr }
+.tr:first-child { border-top: 0 }
+.tr.th { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); background: var(--sunk) }
+.tr i { font-style: normal }
+.tone.grey { background: var(--sunk); color: var(--ink-2) }
+.tone.bad { background: #fdecea; color: #b42318 }
+.claim .bad, b.bad { color: #b42318 }
+.note-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px }
+.ask-inline { flex: 1; min-width: 200px }
+.ver { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rule) }
+.ver:first-child { border-top: 0 } .ver span { color: var(--ink-3) } .ver i { font-style: normal }
+.sub2 { color: var(--ink-2) }
+.ask.static { animation: none; background: var(--panel) }
+.bud { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 6px 0 }
+.bud .meter { grid-column: 1 / -1 }
+.meter.w i { background: var(--wait) } .meter.s i { background: #b42318 }
+.stopc { border-color: #e6c9c2 }
+.duo { padding-block: 104px 40px }
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-block: 36px }
+.scene + .scene { border-top: 1px solid var(--rule) }
+.scene:nth-child(2) .scene-t { order: 2 }
+.scene-t h3 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 12px; font-weight: 700 }
+.scene-t p { color: var(--ink-2); font-size: 18px; max-width: 46ch }
+.app.mini .stage { padding: 16px; display: grid; gap: 12px }
+.quote { color: var(--ink-2); font-style: italic; background: var(--panel); border-left: 3px solid var(--brand-text); padding: 10px 14px; border-radius: 0 8px 8px 0 }
+.quote span { display: block; font-style: normal; font-size: 12px; color: var(--ink-3); margin-top: 4px }
+@media (max-width: 860px) { .scene { grid-template-columns: minmax(0, 1fr); gap: 20px } .scene:nth-child(2) .scene-t { order: 0 } }
+
+
+/* ---------- Icons and motion ---------- */
+svg.lucide { width: 16px; height: 16px; stroke-width: 2; flex: none; vertical-align: -3px }
+[data-lucide] { display: inline-block; width: 16px; height: 16px }
+.rail .ri { justify-content: flex-start; gap: 8px; align-items: center }
+.rail .ri u { text-decoration: none; flex: 1 }
+.rail .ri svg { width: 15px; height: 15px; color: var(--ink-3) }
+.rail .ri.on svg { color: var(--brand-text) }
+.rail .launch { display: flex; gap: 8px; align-items: center }
+.pill-dark svg, .app-top .crumb svg { width: 14px; height: 14px; color: #aeb8c6 }
+.app-top .crumb { display: inline-flex; align-items: center; gap: 6px }
+.b svg { width: 14px; height: 14px; margin-right: 6px }
+.demo-tabs button { padding: 8px 16px }
+.demo-tabs button svg { color: var(--ink-3) }
+.demo-tabs button[aria-selected="true"] svg { color: var(--brand-text) }
+.btn svg { transition: transform .2s }
+.btn:hover svg { transform: translateX(3px) }
+
+/* Hero: a slow field of dots behind the headline */
+.h-hero { position: relative; overflow: hidden }
+.h-hero::before { content: ""; position: absolute; inset: -40px; z-index: -1;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--brand-text) 22%, transparent) 1.2px, transparent 1.4px);
+  background-size: 26px 26px; mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 0%, transparent 70%); animation: drift 24s linear infinite }
+@keyframes drift { to { transform: translate(26px, 26px) } }
+.h-title, .h-sub { animation: up .7s cubic-bezier(.2,.7,.2,1) both } .h-sub { animation-delay: .12s }
+@keyframes up { from { opacity: .2; transform: translateY(14px) } to { opacity: 1; transform: none } }
+
+/* The demo frame floats in */
+.app#app { animation: up .8s .2s cubic-bezier(.2,.7,.2,1) both }
+
+/* Governance: icons, and a bar that shows the next scene coming */
+.gov-list button { grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-items: center; position: relative; transition: background .2s, border-color .2s }
+.gov-list button svg { width: 18px; height: 18px; color: var(--ink-3); grid-row: 1 }
+.gov-list button b { grid-column: 2 }
+.gov-list button span { grid-column: 2 }
+.gov-list button[aria-selected="true"] svg { color: var(--brand-text) }
+.gov-list button:hover { background: color-mix(in srgb, var(--panel) 60%, transparent) }
+.gov-list button[aria-selected="true"]::after { content: ""; position: absolute; left: -3px; top: 0; width: 3px; height: 0; background: var(--brand-text); animation: fill 6s linear forwards }
+.gov-list.still button::after { display: none }
+@keyframes fill { to { height: 100% } }
+.gov-stage .pane-main { animation: fadein .4s ease both }
+.tr { animation: none }
+.gov-stage .pane-main .tr:not(.th) { animation: rowin .4s ease both }
+.gov-stage .pane-main .tr:nth-child(3) { animation-delay: .06s } .gov-stage .pane-main .tr:nth-child(4) { animation-delay: .12s }
+.gov-stage .pane-main .tr:nth-child(5) { animation-delay: .18s } .gov-stage .pane-main .tr:nth-child(6) { animation-delay: .24s }
+@keyframes rowin { from { opacity: .2; transform: translateX(-6px) } to { opacity: 1; transform: none } }
+.meter i { transition: width 1s cubic-bezier(.2,.7,.2,1) }
+
+/* Scenes */
+.sic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-text); margin-bottom: 18px }
+.sic svg { width: 22px; height: 22px }
+.app.mini { transition: transform .3s, box-shadow .3s }
+.app.mini:hover { transform: translateY(-4px) }
+.reveal.pre { opacity: .25; transform: translateY(18px) }
+.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1) }
+@media (prefers-reduced-motion: reduce) { .h-hero::before { animation: none } .reveal.pre { opacity: 1; transform: none } }
+
+
+/* ---------- Type: Space Grotesk for display, IBM Plex Sans for text (the tasks.ai charter) ---------- */
+:root { --disp: 'Space Grotesk', system-ui, sans-serif; --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif }
+body { font-family: var(--body); letter-spacing: -0.005em }
+h1, h2, h3, h4 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.025em }
+.app, .app button { font-family: 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: 0 }
+.app h3, .app .pg { font-family: 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: -0.01em }
+.btn { font-family: var(--body); font-weight: 600; letter-spacing: 0 }
+.mark { display: inline-flex; align-items: center }
+.mark img { height: 38px; width: auto; display: block; filter: invert(1) hue-rotate(180deg) }
+footer.site .mark img { filter: none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark img { filter: none } }
+:root[data-theme="dark"] .mark img { filter: none }
+.btn.primary { background: var(--grad); color: #fff; border-color: transparent }
+.btn.primary:hover { background: var(--grad); filter: brightness(1.08); color: #fff }
+
+.h-hero { padding-block: 88px 44px; text-align: left }
+.h-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); border: 1px solid var(--rule); background: var(--panel); border-radius: 999px; padding: 6px 14px 6px 10px; margin-bottom: 28px }
+.kdot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); animation: ping 2s infinite }
+@keyframes ping { 70% { box-shadow: 0 0 0 8px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
+.h-title { font-family: var(--disp); font-weight: 700; font-size: clamp(40px, 6vw, 78px); line-height: 1.0; letter-spacing: -0.035em; max-width: 19ch }
+.h-title em { font-style: normal; color: var(--brand-text) }
+.h-lead { font-size: clamp(18px, 1.7vw, 21px); color: var(--ink-2); max-width: 44ch; margin-top: 24px }
+.h-hero .h-ctas { margin-top: 32px }
+.h-fine { margin-top: 14px; font-size: 14px; color: var(--ink-3) }
+
+.demo-tabs button { font-family: var(--body) }
+.demo-cap { font-family: var(--disp); font-weight: 700; font-size: 18px; letter-spacing: -0.015em }
+
+.teams { padding-block: 104px 24px }
+.teams h2 { font-size: clamp(30px, 4vw, 50px); max-width: 18ch; margin-bottom: 40px }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink) }
+.team { padding: 22px 22px 22px 0; display: grid; gap: 8px; align-content: start }
+.team + .team { padding-left: 22px; border-left: 1px solid var(--rule) }
+.team svg { width: 22px; height: 22px; color: var(--brand-text) }
+.team b { font-family: var(--disp); font-size: 20px; letter-spacing: -0.02em }
+.team p { color: var(--ink-2) }
+.tools { margin-top: 28px; color: var(--ink-3); font-size: 15px }
+@media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } .team:nth-child(3) { padding-left: 0; border-left: 0 } }
+@media (max-width: 480px) { .team-grid { grid-template-columns: minmax(0, 1fr) } .team + .team { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule) } }
+
+.gov-head h2 { font-weight: 800 }
+.gov-list button b { font-family: var(--disp); letter-spacing: -0.015em }
+.scene-t h3 { font-weight: 800 }
+.h-end h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02 }
+.sec-head h2, .doc article h1 { font-weight: 800 }
+.plan .price { font-family: var(--disp); }
+
+
+
+/* ---------- Home FAQ ---------- */
+.hfaq { padding-block: 96px 24px }
+.hfaq .wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 48px; align-items: start }
+.hfaq h2 { font-size: clamp(30px, 4vw, 50px); letter-spacing: -0.03em }
+.hfaq .faq summary { font-family: var(--disp); font-size: 19px; letter-spacing: -0.01em }
+.hfaq .faq details p { font-size: 16.5px }
+@media (max-width: 820px) { .hfaq .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px } }
+
+/* ---------- Security ---------- */
+.sec-hero { padding-block: 88px 48px }
+.sec-hero h1 { font-size: clamp(44px, 6vw, 78px); letter-spacing: -0.04em }
+.sec-hero p { font-size: clamp(18px, 1.7vw, 22px); color: var(--ink-2); max-width: 40ch; margin-top: 18px }
+.sec-map { padding-block: 40px 96px }
+.sec-map h2, .sheet h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink-3); margin-bottom: 20px }
+.flowmap { display: grid; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); align-items: stretch }
+.flowmap > .node { align-self: center }
+.dests { display: grid; gap: 28px }
+.node { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px }
+.node.core { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--shadow) }
+.node-top { background: #131820; color: #fff; padding: 10px 14px; display: flex; gap: 8px; align-items: center; font-weight: 600 }
+.node-top svg { color: #8fb0ff }
+.node ul { list-style: none; margin: 0; padding: 6px 14px; display: grid }
+.node li { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule); color: var(--ink) }
+.node li:first-child { border-top: 0 }
+.node li svg { color: var(--brand-text); width: 16px; height: 16px }
+.node-foot { padding: 10px 14px; background: var(--sunk); color: var(--ink-3); font-size: 13px }
+.node.core .node-foot { color: var(--ok); font-weight: 600 }
+/* The fork: one line out of Tasks.AI, splitting to the two places a run can go */
+.fork { position: relative }
+.fork::before { content: ""; position: absolute; left: 0; width: 40%; top: 50%; height: 2px; background: var(--brand-text) }
+.fork::after { content: ""; position: absolute; left: 40%; top: 26%; bottom: 21%; width: 2px; background: var(--brand-text) }
+.arm { position: absolute; left: 40%; right: 8px; display: grid; justify-items: center; gap: 4px; transform: translateY(calc(-100% + 2px)) }
+.arm.top { top: 26% } .arm.bottom { top: 79% }
+.arm i { display: block; width: 100%; height: 2px; background: repeating-linear-gradient(90deg, var(--brand-text) 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: flow 1.4s linear infinite }
+.arm em { font-style: normal; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; order: -1 }
+@keyframes flow { to { background-position: 24px 0 } }
+@media (max-width: 960px) {
+  .flowmap { grid-template-columns: minmax(0, 1fr) }
+  .fork { height: 44px }
+  .fork::before { left: 50%; top: 0; width: 2px; height: 100% }
+  .fork::after, .arm { display: none }
+  .dests { gap: 20px }
+}
+.sheet { padding-block: 72px 104px; border-top: 1px solid var(--rule) }
+.sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px }
+.sheet-col h3 { font-size: 24px; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 2px solid var(--ink) }
+.sheet dl { margin: 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) }
+.sheet dt, .sheet dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px }
+.sheet dt { color: var(--ink-3) }
+.sheet dd { color: var(--ink); font-weight: 500 }
+.sheet-foot { margin-top: 40px; color: var(--ink-2) }
+@media (max-width: 900px) { .sheet-grid { grid-template-columns: minmax(0, 1fr); gap: 40px } }
+
+/* Request access form */
+.acc-form textarea { font: 500 16px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; width: 100%; resize: vertical }
+.acc-form input[type="text"], .acc-form input[type="email"] { font: 500 16px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; width: 100% }
+.acc-form [aria-invalid="true"] { border-color: var(--wait) }
+@media (max-width: 820px) { #acc-wrap { grid-template-columns: minmax(0,1fr) !important } #acc-done { grid-column: auto !important } }
+
+/* ---------- Motion 2: tools strip, doors, sticky governance, header ---------- */
+.bar { box-shadow: 0 1px 0 var(--rule) }
+.bar .wrap { height: 64px }
+.bar.scrolled { box-shadow: 0 6px 24px rgba(19,24,32,.08) }
+.nav a { position: relative }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--brand-text); transform: scaleX(0); transform-origin: left; transition: transform .25s }
+.nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1) }
+.marquee { overflow: hidden; border-block: 1px solid var(--rule); padding-block: 14px; margin-block: 8px 28px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent) }
+.mq-track { display: flex; gap: 44px; width: max-content; animation: mq 38s linear infinite }
+.mq-track span { font-family: var(--disp); font-weight: 600; font-size: 17px; color: var(--ink-3); white-space: nowrap; letter-spacing: -0.01em }
+.marquee:hover .mq-track { animation-play-state: paused }
+@keyframes mq { to { transform: translateX(-50%) } }
+.doors { padding-block: 96px 0 }
+.doors .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
+.door { display: grid; gap: 18px; padding: 36px; border-radius: 16px; background: var(--panel); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s }
+.door:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow) }
+.door.dark { background: #131820; border-color: #131820; color: #fff }
+.door-k { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: var(--brand-text) }
+.door.dark .door-k { color: #8fb0ff }
+.door b { font-family: var(--disp); font-size: clamp(26px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700 }
+.door-go { display: inline-flex; gap: 8px; align-items: center; font-weight: 600 }
+.door-go svg { transition: transform .25s } .door:hover .door-go svg { transform: translateX(5px) }
+@media (max-width: 760px) { .doors .wrap { grid-template-columns: 1fr } }
+@media (min-width: 921px) {
+  .gov-scroll { height: 420vh; position: relative }
+  .gov-scroll .gov-grid { position: sticky; top: max(calc(env(safe-area-inset-top, 0px) + 96px), calc(50vh - 240px)) }
+  .gov-list button span { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s, opacity .35s }
+  .gov-list button[aria-selected="true"] span { max-height: 40px; opacity: 1 }
+  .gov-list button[aria-selected="true"]::after { animation: none; height: var(--gp, 0%) }
+}
+.gov-stage .pane-main { animation: slidein .45s cubic-bezier(.2,.7,.2,1) both }
+@keyframes slidein { from { opacity: .2; transform: translateY(12px) scale(.99) } to { opacity: 1; transform: none } }
+.team { transition: transform .3s } .team:hover { transform: translateY(-3px) }
+.team svg { transition: transform .3s } .team:hover svg { transform: rotate(-8deg) scale(1.1) }
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none } }
+</style>
 </head>
 <body>
-<noscript>
-<main style="max-width:640px;margin:12vh auto;padding:0 24px;line-height:1.6">
-<h1>Tasks.AI — Teach once. Automate forever.</h1>
-<p>Tasks.AI is the enterprise platform that puts AI to work for your teams. Each person teaches a job once, the way they'd show a colleague, and it becomes work your company owns.</p>
-<p>This page needs JavaScript. Read it as <a href="/builder.html" style="color:#38C6F4">a builder</a>, <a href="/team-lead.html" style="color:#38C6F4">a team lead</a> or <a href="/executive.html" style="color:#38C6F4">an executive</a>.</p>
-<p>Backed by a filed provisional patent (priority date January 23, 2026). <a href="/privacy.html" style="color:#38C6F4">Privacy</a> · <a href="/llms.txt" style="color:#38C6F4">llms.txt</a></p>
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home">Product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#security">Security</a>
+      <a href="#company">Company</a>
+    </nav>
+    <div class="actions">
+      <a class="btn ghost" href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a>
+      <a class="btn primary" href="#access">Book a demo</a>
+    </div>
+    <button class="btn ghost menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div data-view="home">
+  <section class="h-hero">
+    <div class="wrap">
+      <p class="h-kicker"><span class="kdot"></span>Teach once. Automate forever.</p>
+      <h1 class="h-title">Own your <em>AI adoption</em></h1>
+      <p class="h-lead" style="max-width:62ch">Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.</p>
+      <div class="h-ctas">
+        <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="marquee" aria-label="Works in the tools you already use">
+    <div class="mq-track">
+      <span>Gmail</span><span>Outlook</span><span>Google Sheets</span><span>Excel</span><span>Salesforce</span><span>HubSpot</span><span>SAP</span><span>NetSuite</span><span>Workday</span><span>Slack</span><span>Notion</span><span>Jira</span><span>Your ERP</span><span>Any website</span>
+      <span aria-hidden="true">Gmail</span><span aria-hidden="true">Outlook</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Excel</span><span aria-hidden="true">Salesforce</span><span aria-hidden="true">HubSpot</span><span aria-hidden="true">SAP</span><span aria-hidden="true">NetSuite</span><span aria-hidden="true">Workday</span><span aria-hidden="true">Slack</span><span aria-hidden="true">Notion</span><span aria-hidden="true">Jira</span><span aria-hidden="true">Your ERP</span><span aria-hidden="true">Any website</span>
+    </div>
+  </div>
+
+  <!-- The demo -->
+  <section class="demo-band" aria-label="See it work">
+    <div class="wrap">
+      <div class="app" id="app">
+        <div class="app-top">
+          <span class="org"><i>A</i>Acme</span>
+          <span class="crumb"><i data-lucide="layout-grid"></i>Dashboard <em>/</em> <b>Sales ops</b></span>
+          <span class="top-r"><span class="pill-dark"><i class="dot ok"></i><i data-lucide="laptop"></i>Your agent</span><span class="pill-dark"><i data-lucide="circle-help"></i>Help</span><span class="pill-dark"><i class="dot wait"></i><span id="need">1 needs you</span></span></span>
+        </div>
+        <div class="app-body">
+          <nav class="rail" aria-hidden="true" hidden>
+            <span class="launch"><i data-lucide="rocket"></i>Launch</span>
+            <span class="grp">Inbox</span>
+            <span class="ri" data-r="running"><i data-lucide="circle-play"></i><u>Running</u> <em id="c-running">0</em></span>
+            <span class="ri"><i data-lucide="clock"></i><u>Waiting</u> <em>0</em></span>
+            <span class="ri"><i data-lucide="triangle-alert"></i><u>Not done</u> <em>0</em></span>
+            <span class="ri"><i data-lucide="circle-check"></i><u>Done</u> <em id="c-done">41</em></span>
+            <span class="ri"><i data-lucide="calendar-clock"></i><u>Scheduled</u> <em>6</em></span>
+            <span class="grp">Set up</span>
+            <span class="ri" data-r="tasks"><i data-lucide="list-checks"></i><u>Tasks</u></span>
+            <span class="ri"><i data-lucide="map"></i><u>Map of work</u> <em>18</em></span>
+            <span class="ri"><i data-lucide="mic"></i><u>Recordings</u></span>
+            <span class="grp">Project</span>
+            <span class="ri" data-r="activity"><i data-lucide="activity"></i><u>Activity</u></span>
+            <span class="ri"><i data-lucide="users"></i><u>People</u></span>
+            <span class="ri"><i data-lucide="settings"></i><u>Settings</u></span>
+          </nav>
+          <div class="stage">
+            <div class="pane-main" data-s="0" hidden>
+              <p class="back">‹ Tasks</p>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub">Sales ops · <span class="tone hold">Draft</span></p>
+              <div class="card">
+                <p class="lblc">What it does</p>
+                <ol class="steps-list" id="s0-steps">
+                  <li>Open the leads sheet, last 7 days</li>
+                  <li>Drop the rows not written by a person</li>
+                  <li>Write the email to sales, one line per lead</li>
+                  <li>Send it from your Gmail</li>
+                </ol>
+                <div class="facts">
+                  <div><span>Uses</span><b>Google Sheets · Gmail</b></div>
+                  <div><span>Runs</span><b>Every Monday, 8:00</b></div>
+                  <div><span>Where</span><b>Your computer, as you</b></div>
+                </div>
+                <div class="btns"><span class="b pri"><i data-lucide="play"></i>Try the draft</span><span class="b"><i data-lucide="rocket"></i>Make live</span></div>
+              </div>
+            </div>
+            <div class="pane-main" data-s="1">
+              <p class="back">‹ Activity</p>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub"><span class="tone" id="run-state">Running</span> started by you · on your computer · Mon 8:00</p>
+              <div class="card">
+                <p class="lblc">What this run's record shows</p>
+                <ul class="rec" id="rec">
+                  <li><span>Opened “Leads 2026”, 21 rows since Nov 9</span><em>Done</em></li>
+                  <li><span>Dropped 9 rows written by a bot</span><em>Done</em></li>
+                  <li><span>Wrote the email, 12 leads</span><em>Done</em></li>
+                  <li><span>Send from you to sales@acme.com</span><em>Waiting for you</em></li>
+                </ul>
+                <div class="claim">
+                  <div><span>What the run reported</span><b id="claim">Sent 12 leads to sales.</b></div>
+                  <div><span>What the record shows</span><b id="shows">Not sent yet.</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="pane-main" data-s="2" hidden>
+              <h3 class="pg">Usage</h3>
+              <p class="sub">Acme · November</p>
+              <div class="kpis">
+                <div class="card k"><span>Runs this week</span><b>128</b><svg viewBox="0 0 120 32" class="spark" aria-hidden="true"><polyline points="0,26 17,22 34,24 51,15 68,17 85,9 102,11 120,4"/></svg><em>+31% on last week</em></div>
+                <div class="card k"><span>People running tasks</span><b>23 <small>of 40</small></b><div class="meter"><i style="width:57.5%"></i></div><em>6 new this week</em></div>
+                <div class="card k"><span>AI spend</span><b>$412 <small>of $1,000</small></b><div class="meter"><i style="width:41.2%"></i></div><em>Alerts at 50, 80, 100%</em></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Spend by project</p>
+                <div class="hbars">
+                  <div><span>Finance close</span><i style="--w:72%"></i><b>$180</b></div>
+                  <div><span>Sales ops</span><i style="--w:48%"></i><b>$121</b></div>
+                  <div><span>HR onboarding</span><i style="--w:28%"></i><b>$69</b></div>
+                  <div><span>Procurement</span><i style="--w:17%"></i><b>$42</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="convo">
+            <div class="convo-head"><b id="convo-title">Your conversation</b><span>Only you see it.</span></div>
+            <div class="msgs" id="msgs"></div>
+            <div class="ask" id="ask" hidden>
+              <p class="lblw">Your call</p>
+              <p>Send this email to sales@acme.com from your Gmail?</p>
+              <div class="ask-btns"><button type="button" class="b pri" id="ask-yes">Yes, send it</button><button type="button" class="b" id="ask-no">No</button></div>
+            </div>
+            <div class="input"><span id="typing">Say how you do it, or what should change</span><span class="send">Send</span></div>
+          </aside>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <p class="demo-cap" id="demo-cap">One sentence in. A task out.</p>
+        <p><button type="button" class="linkish" id="replay">Play again</button></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="teams">
+    <div class="wrap">
+      <h2 class="reveal">What teams hand over first.</h2>
+      <div class="team-grid">
+        <div class="team reveal"><i data-lucide="receipt"></i><b>Finance</b><p>Match invoices to POs. Chase missing receipts. Prep the close.</p></div>
+        <div class="team reveal"><i data-lucide="trending-up"></i><b>Sales</b><p>Weekly lead report. CRM clean-up. A brief before every call.</p></div>
+        <div class="team reveal"><i data-lucide="user-plus"></i><b>HR</b><p>Onboarding checklists. Offer letters. Automated candidate sourcing.</p></div>
+        <div class="team reveal"><i data-lucide="truck"></i><b>Operations</b><p>Supplier onboarding. Order status. Monday KPIs.</p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Governance -->
+  <section class="gov" id="gov">
+    <div class="wrap">
+      <div class="gov-head reveal">
+        <h2>Every AI task, under control.</h2>
+        <p>Owners, versions, access, budgets and a full record. The controls you expect from any system that touches your data.</p>
+      </div>
+      <div class="gov-scroll" id="gov-scroll"><div class="gov-grid">
+        <div class="gov-list" role="tablist" aria-label="Governance">
+          <button type="button" role="tab" aria-selected="true" data-g="0"><i data-lucide="users"></i><b>Roles</b><span>Admin, Builder, Runner. Set per project.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="1"><i data-lucide="git-branch"></i><b>Versions</b><span>Nothing goes live without its owner.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="2"><i data-lucide="shield-check"></i><b>Access</b><span>Each task lists what it may touch.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="3"><i data-lucide="message-square-plus"></i><b>Change requests</b><span>Users ask. Owners decide.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="4"><i data-lucide="scan-eye"></i><b>Audit trail</b><span>What the AI said it did. What it did.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="5"><i data-lucide="gauge"></i><b>Budgets</b><span>Per person, per project. Alert, then stop.</span></button>
+        </div>
+
+        <div class="app gov-app">
+          <div class="app-top"><span class="org"><i>A</i>Acme</span><span class="crumb">Dashboard <em>/</em> <b id="g-crumb">Organization settings</b></span></div>
+          <div class="stage gov-stage">
+            <!-- 0 People -->
+            <div class="pane-main" data-g="0">
+              <h3 class="pg">People</h3>
+              <p class="sub">Acme · 40 people · Business</p>
+              <div class="card tbl">
+                <div class="tr th"><span>Person</span><span>Seat</span><span>Know-how</span><span>Projects</span></div>
+                <div class="tr"><span>Claire Martin</span><span><i class="tone">Admin</i></span><span>Curate</span><span>All</span></div>
+                <div class="tr"><span>David Chen</span><span><i class="tone">Builder</i></span><span>Read</span><span>Finance close · owner</span></div>
+                <div class="tr"><span>Sofia Ruiz</span><span><i class="tone">Builder</i></span><span>None</span><span>Sales ops · editor</span></div>
+                <div class="tr"><span>Tom Becker</span><span><i class="tone grey">Runner</i></span><span>None</span><span>Sales ops · member</span></div>
+                <div class="tr"><span>Amina Diallo</span><span><i class="tone grey">Runner</i></span><span>None</span><span>Finance close · member</span></div>
+              </div>
+              <div class="note-row"><span class="ask-inline">Make Tom a Builder? $20 instead of $10 a month.</span><span class="b pri">Make Builder</span><span class="b">Cancel</span></div>
+            </div>
+            <!-- 1 Versions -->
+            <div class="pane-main" data-g="1" hidden>
+              <h3 class="pg">Invoice matching · History</h3>
+              <p class="sub">Finance close · owner David Chen</p>
+              <div class="card">
+                <div class="ver live"><b>Live since Nov 12</b><span>Made live by David Chen · answers 2 requests</span><i class="tone ok">Live</i></div>
+                <div class="ver"><b>Nov 3</b><span>Made live by David Chen</span><i class="tone grey">Earlier</i></div>
+                <div class="ver"><b>Oct 21</b><span>Made live by Claire Martin · first version</span><i class="tone grey">Earlier</i></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Sofia's edit · not live</p>
+                <p class="sub2">Adds a step: write the exceptions to the shared folder.</p>
+                <p class="sub2">It will reach <b>a new folder</b>: Finance / Exceptions.</p>
+                <div class="btns"><span class="b pri">Make live</span><span class="b">Try the draft</span></div>
+              </div>
+            </div>
+            <!-- 2 Reach -->
+            <div class="pane-main" data-g="2" hidden>
+              <h3 class="pg">Invoice matching · Settings</h3>
+              <p class="sub">What it may reach</p>
+              <div class="card tbl">
+                <div class="tr th two"><span>Site or tool</span><span>Allowed</span></div>
+                <div class="tr two"><span>erp.acme.com</span><span><i class="tone ok">Yes</i></span></div>
+                <div class="tr two"><span>Google Drive · Finance</span><span><i class="tone ok">Yes</i></span></div>
+                <div class="tr two"><span>Gmail · send</span><span><i class="tone hold">Asks each run</i></span></div>
+                <div class="tr two"><span>Where it can run</span><span>Only on people's own computers</span></div>
+              </div>
+              <div class="ask static"><p class="lblw">Your call</p><p>This run wants to open <b>supplier-portal.com</b>, which the task doesn't list.</p>
+                <div class="ask-btns"><span class="b pri">Allow for this run</span><span class="b">No</span></div></div>
+            </div>
+            <!-- 3 Change requests -->
+            <div class="pane-main" data-g="3" hidden>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub">Sales ops · requests from the people who run it</p>
+              <div class="card">
+                <p class="lblc">Change request · from Tom Becker</p>
+                <p class="sub2">“Leave out the leads from our partners, they go to a different team.”</p>
+                <p class="sub2">Sent after <b>his run of Nov 17</b>, attached.</p>
+                <div class="btns"><span class="b pri">Work on it</span><span class="b">Decline…</span></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Make live answers</p>
+                <p class="sub2"><span class="tone ok">Done</span> Leave out partner leads · Tom Becker</p>
+                <p class="sub2"><span class="tone grey">Open</span> Add a weekly total · Amina Diallo</p>
+              </div>
+            </div>
+            <!-- 4 Activity -->
+            <div class="pane-main" data-g="4" hidden>
+              <h3 class="pg">Activity</h3>
+              <p class="sub">Everyone's runs · Finance close</p>
+              <div class="card tbl">
+                <div class="tr th"><span>Run</span><span>By</span><span>Where</span><span>State</span></div>
+                <div class="tr"><span>Invoice matching</span><span>Amina Diallo</span><span>Her computer</span><span><i class="tone ok">Done</i></span></div>
+                <div class="tr"><span>Expense check</span><span>Schedule · David</span><span>Cloud</span><span><i class="tone ok">Done</i></span></div>
+                <div class="tr"><span>Invoice matching</span><span>Tom Becker</span><span>His computer</span><span><i class="tone hold">Waiting</i></span></div>
+                <div class="tr"><span>Supplier onboarding</span><span>Sofia Ruiz</span><span>Cloud</span><span><i class="tone bad">Not done</i></span></div>
+              </div>
+              <div class="claim card">
+                <div><span>Supplier onboarding · what it reported</span><b>Created the supplier in the ERP.</b></div>
+                <div><span>What the record shows</span><b class="bad">No call to the ERP was made.</b></div>
+              </div>
+            </div>
+            <!-- 5 Budgets -->
+            <div class="pane-main" data-g="5" hidden>
+              <h3 class="pg">Budgets</h3>
+              <p class="sub">Acme · November</p>
+              <div class="card">
+                <div class="bud"><span>Acme</span><b>$412 of $1,000</b><div class="meter"><i style="width:41%"></i></div></div>
+                <div class="bud"><span>Finance close</span><b>$180 of $250</b><div class="meter w"><i style="width:72%"></i></div></div>
+                <div class="bud"><span>Sofia Ruiz</span><b>$50 of $50</b><div class="meter s"><i style="width:100%"></i></div></div>
+              </div>
+              <div class="card stopc"><p class="lblc">Sofia's runs are stopped: her budget is spent.</p>
+                <p class="sub2">Sofia asked for $25 more.</p>
+                <div class="btns"><span class="b pri">Give $25 more</span><span class="b">Not now</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="doors">
+    <div class="wrap">
+      <a class="door reveal" href="#pricing">
+        <span class="door-k"><i data-lucide="tag"></i>Pricing</span>
+        <b>From $100 a month.<br>AI at cost.</b>
+        <span class="door-go">See plans<i data-lucide="arrow-right"></i></span>
+      </a>
+      <a class="door dark reveal" href="#security">
+        <span class="door-k"><i data-lucide="shield-check"></i>Security</span>
+        <b>Every run starts in Tasks.AI.<br>Passwords never leave the laptop.</b>
+        <span class="door-go">How it works<i data-lucide="arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="hfaq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is our data used to train models?</summary><p>No. We never train on it, and never sell it.</p></details>
+        <details><summary>Which AI does it use?</summary><p>Claude, from Anthropic is our recommendation today. Extensible to include OpenAI's Codex and Google's Gemini or any other models.</p></details>
+        <details><summary>Do we need an AI subscription?</summary><p>No. Without one, tasks run on the Tasks.AI plan and you pay what the AI costs, with no markup. People who already have a Claude plan can run tasks on it instead.</p></details>
+        <details><summary>What do we install?</summary><p>The Tasks.ai interface is in your browser, nothing to install. To run tasks on a laptop, a small agent on that laptop is needed or connecting your AI.</p></details>
+        <details><summary>Builder or Runner?</summary><p>Builders create and change tasks: $20 a month. Runners run the tasks others built: $10 a month.</p></details>
+        <details><summary>Can we pay by invoice?</summary><p>Yes, on Business and Enterprise, with 30-day terms.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-end">
+    <div class="wrap">
+      <h2>Pick one Monday chore.<br>Watch it go away.</h2>
+      <div class="h-ctas">
+        <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ================= PRICING ================= -->
+<div data-view="pricing">
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Pricing</div>
+        <h2>Simple pricing. AI at cost.</h2>
+        <p class="lead">Platform + seats + the AI you use, at cost.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><div><h3>Team</h3><p class="who">For a team getting started, up to 10 people.</p></div>
+          <div class="price">$100<small> / month</small></div>
+          <ul><li>Up to 10 people</li><li>3 projects</li><li>Build and run tasks</li><li>Budget for the organization</li><li class="no">Recordings into tasks</li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+        <div class="plan hl"><div><h3>Business</h3><p class="who">For departments and mid-size organizations.</p></div>
+          <div class="price">$1,000<small> / month</small></div>
+          <ul><li>10 to 500 people</li><li>Unlimited projects</li><li>Recordings into tasks</li><li>Budgets by project and person</li><li>Pay by card or invoice</li></ul>
+          <a class="btn primary" href="#access">Book a demo</a></div>
+        <div class="plan"><div><h3>Enterprise</h3><p class="who">For large organizations with their own rules.</p></div>
+          <div class="price">$5,000<small> / month</small></div>
+          <ul><li>500 people and more</li><li>Everything in Business</li><li>Paid by invoice</li><li>Your own model keys or Bedrock <span class="tag-soon">soon</span></li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+        <div class="plan"><div><h3>Sovereign</h3><p class="who">Where data and models must stay in your hands.</p></div>
+          <div class="price">Custom</div>
+          <ul><li>Any size</li><li>Everything in Enterprise</li><li>Models in your own cloud <span class="tag-soon">soon</span></li><li>Contract and terms of your own</li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sunk tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">On every plan</div><h2>Seats and AI.</h2></div>
+      <div class="formula">
+        <div><span class="eyebrow">Builder seat</span><span class="v">$20 / month</span><p class="muted">Builds and changes tasks. Admins take a Builder seat.</p></div>
+        <div><span class="eyebrow">Runner seat</span><span class="v">$10 / month</span><p class="muted">Runs the tasks others built.</p></div>
+        <div><span class="eyebrow">AI credit</span><span class="v">At cost</span><p class="muted">Packs of $100, $500 or $5,000, at what the models cost us. Valid 12 months.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Estimate</div><h2>Your monthly bill.</h2></div>
+      <form class="calc" id="calc" novalidate>
+        <div class="inputs">
+          <label for="c-plan">Plan
+            <select id="c-plan"><option value="team">Team, $100</option><option value="business" selected>Business, $1,000</option><option value="enterprise">Enterprise, $5,000</option></select></label>
+          <label for="c-builders">Builders and Admins <span class="hint">people who build tasks</span>
+            <input id="c-builders" type="number" min="0" max="100000" step="1" value="5" inputmode="numeric"></label>
+          <label for="c-runners">Runners <span class="hint">people who only run tasks</span>
+            <input id="c-runners" type="number" min="0" max="100000" step="1" value="40" inputmode="numeric"></label>
+        </div>
+        <div class="out" aria-live="polite">
+          <div class="line"><span>Platform</span><span id="o-plat">$1,000</span></div>
+          <div class="line"><span id="o-bl">5 Builders × $20</span><span id="o-b">$100</span></div>
+          <div class="line"><span id="o-rl">40 Runners × $10</span><span id="o-r">$400</span></div>
+          <div class="total"><span id="o-t">$1,500</span><small>a month, before AI credit and tax</small></div>
+          <p class="warn" id="o-warn" hidden></p>
+          <p class="muted" style="font-size:13.5px">AI credit comes on top, at cost, and only for what your tasks use.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band sunk tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Compare</div><h2>Plans side by side.</h2></div>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th scope="col"></th><th scope="col">Team</th><th scope="col">Business</th><th scope="col">Enterprise</th><th scope="col">Sovereign</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Platform, a month</th><td>$100</td><td>$1,000</td><td>$5,000</td><td>Custom</td></tr>
+            <tr><th scope="row">People</th><td>up to 10</td><td>10 to 500</td><td>500 and more</td><td>any</td></tr>
+            <tr><th scope="row">Projects</th><td>3</td><td>unlimited</td><td>unlimited</td><td>unlimited</td></tr>
+            <tr><th scope="row">Recordings into tasks</th><td>–</td><td>yes</td><td>yes</td><td>yes</td></tr>
+            <tr><th scope="row">Budgets</th><td>organization</td><td>by project and person</td><td>by project and person</td><td>by project and person</td></tr>
+            <tr><th scope="row">Pay by</th><td>card</td><td>card or invoice</td><td>invoice</td><td>contract</td></tr>
+            <tr><th scope="row">Your own model keys</th><td>–</td><td>–</td><td>soon</td><td>soon</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="faq">
+        <details><summary>Can we change plan or cancel?</summary><p>Yes, at any time, from Billing. See the <a href="#refunds">refund and cancellation policy</a>.</p></details>
+        <details><summary>Do you charge VAT?</summary><p>Tasks.AI Inc. is a US company. Businesses in the EU and UK give their VAT number and pay no VAT to us (reverse charge). US sales tax is added where it applies.</p></details>
+        <details><summary>What does the AI actually cost?</summary><p>What the model providers charge us, with no markup. Each organization sees its spend by project and person, and sets budgets.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SECURITY ================= -->
+<div data-view="security">
+  <section class="sec-hero">
+    <div class="wrap">
+      <h1>Security</h1>
+      <p>Your know-how stays inside the company. Passwords stay on your people's computers. Every run is on the record.</p>
+    </div>
+  </section>
+
+  <section class="sec-map">
+    <div class="wrap">
+      <h2>Where a run happens</h2>
+      <div class="flowmap">
+        <div class="node core start">
+          <div class="node-top"><i data-lucide="building-2"></i>Tasks.AI</div>
+          <ul>
+            <li><i data-lucide="play"></i>Every run starts here</li>
+            <li><i data-lucide="split"></i>Sends it where the task allows</li>
+            <li><i data-lucide="scroll-text"></i>Keeps the record of every step</li>
+            <li><i data-lucide="users"></i>Roles, access and budgets</li>
+          </ul>
+          <p class="node-foot">No passwords. No browser cookies.</p>
+        </div>
+        <div class="fork" aria-hidden="true">
+          <span class="arm top"><i></i><em>task out · record back</em></span>
+          <span class="arm bottom"><i></i><em>task out · record back</em></span>
+        </div>
+        <div class="dests">
+          <div class="node">
+            <div class="node-top"><i data-lucide="laptop"></i>An employee's computer</div>
+            <ul>
+              <li><i data-lucide="key-round"></i>Runs as them; their sign-ins stay here</li>
+              <li><i data-lucide="box"></i>Sandboxed to the task's folders and sites</li>
+              <li><i data-lucide="hand"></i>Asks before anything new</li>
+            </ul>
+            <p class="node-foot">When the task uses someone's accounts</p>
+          </div>
+          <div class="node">
+            <div class="node-top"><i data-lucide="cloud"></i>A cloud machine</div>
+            <ul>
+              <li><i data-lucide="sparkles"></i>New for each run, destroyed after</li>
+              <li><i data-lucide="shield"></i>Reaches only what the task lists</li>
+            </ul>
+            <p class="node-foot">When the task needs nothing personal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="wrap">
+      <h2>The details</h2>
+      <div class="sheet-grid">
+        <div class="sheet-col">
+          <h3>Data</h3>
+          <dl>
+            <dt>Hosting</dt><dd>Ireland today</dd>
+            <dt>Encryption</dt><dd>At rest (database and files) and in transit</dd>
+            <dt>Model training</dt><dd>Never on your data</dd>
+            <dt>Recordings</dt><dd>Deleted once transcribed</dd>
+            <dt>Server logs</dt><dd>14 days</dd>
+            <dt>Deletion</dt><dd>On request, within 30 days</dd>
+          </dl>
+        </div>
+        <div class="sheet-col">
+          <h3>Runs</h3>
+          <dl>
+            <dt>Reach</dt><dd>Each task lists its sites, tools and folders</dd>
+            <dt>Anything new</dt><dd>Asked first; a no is final</dd>
+            <dt>On a laptop</dt><dd>As the employee, in a sandbox</dd>
+            <dt>In the cloud</dt><dd>A fresh machine per run</dd>
+            <dt>Record</dt><dd>Every step, next to what the AI reported</dd>
+            <dt>Spend</dt><dd>Budgets per company, project and person</dd>
+          </dl>
+        </div>
+        <div class="sheet-col">
+          <h3>Access</h3>
+          <dl>
+            <dt>Company roles</dt><dd>Admin, Builder, Runner</dd>
+            <dt>Project roles</dt><dd>Owner, editor, member</dd>
+            <dt>Know-how</dt><dd>None, read or curate, per person</dd>
+            <dt>Going live</dt><dd>Only by a task's owners or editors</dd>
+            <dt>Models</dt><dd>Claude recommended today; extensible to Codex, Gemini or any other model</dd>
+            <dt>Documents</dt><dd><a href="#subprocessors">Subprocessors</a> · DPA on request</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="sheet-foot">Security questionnaire or a review call: <span class="mono">contact@tasks.ai</span></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= REQUEST ACCESS ================= -->
+<div data-view="access">
+  <section class="band tight">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start" id="acc-wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow">Book a demo</div>
+        <h2>Own your AI adoption.</h2>
+        <p class="lead">Tell us about your team. We'll get back to you within one business day to set up a walkthrough on your own work.</p>
+      </div>
+      <form class="calc acc-form" id="acc-form" novalidate>
+        <div class="inputs" style="grid-column:1/-1">
+          <label for="a-name">Full name<input id="a-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="a-email">Work email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="a-company">Company<input id="a-company" name="company" type="text" autocomplete="organization" required></label>
+          <label for="a-role">Role<select id="a-role" name="role"><option value="">Choose one</option><option>CEO / Founder</option><option>CTO / CIO / IT</option><option>Operations</option><option>Finance</option><option>Sales</option><option>HR</option><option>Other</option></select></label>
+          <label for="a-size">Company size<select id="a-size" name="size"><option value="">Choose one</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–2,000</option><option>2,000+</option></select></label>
+          <label for="a-msg">What would you hand over first? <span class="hint">optional</span><textarea id="a-msg" name="message" rows="4"></textarea></label>
+          <p class="warn" id="a-err" hidden></p>
+          <div><button class="btn primary big" type="submit">Book a demo<i data-lucide="arrow-right"></i></button></div>
+        </div>
+      </form>
+      <div class="tile" id="acc-done" hidden style="grid-column:2">
+        <span class="k">Request received</span><h3>Thanks, we'll be in touch.</h3>
+        <p>We'll reply to <b id="acc-done-mail"></b> within one business day.</p>
+        <p class="muted">If your email app didn't open, <a id="acc-mailto" href="mailto:contact@tasks.ai">send the request by email</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COMPANY ================= -->
+<div data-view="company">
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Company</div>
+        <h2>Talk to us.</h2>
+        <p class="lead">Demos, security reviews, invoices, partnerships.</p>
+      </div>
+      <div class="grid2">
+        <div class="tile"><span class="k">Contact</span><h3>Talk to us</h3>
+          <p>Sales, invoices, security questions, or a demo on your own work.</p>
+          <div class="copy-row"><span class="mono" id="mail">contact@tasks.ai</span><button type="button" class="copy-btn" id="copy-mail">Copy</button></div></div>
+        <div class="tile"><span class="k">Legal entity</span><h3>Tasks.AI Inc.</h3>
+          <p>A Delaware corporation.<br><span class="fill">registered address to fill in</span></p>
+          <p class="muted">Backed by a filed provisional patent, priority date January 23, 2026.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LEGAL ================= -->
+<div data-view="terms privacy refunds subprocessors">
+  <div class="wrap doc">
+    <nav aria-label="Legal">
+      <span class="eyebrow">Legal</span>
+      <a href="#terms">Terms of Service</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#refunds">Refunds and cancellation</a>
+      <a href="#subprocessors">Subprocessors</a>
+    </nav>
+
+    <article data-doc="terms">
+      <h1>Terms of Service</h1>
+      <p class="meta">Draft · not yet in force</p>
+      <p class="draft">Draft for legal review. Nothing here is in force until a lawyer has approved it and it carries an effective date.</p>
+      <p>These terms are a contract between Tasks.AI Inc., a Delaware corporation ("Tasks.AI", "we"), and the organization that
+        creates an account ("the Customer", "you"). The person accepting them confirms they may bind the Customer.</p>
+      <h2>1. The service</h2>
+      <p>Tasks.AI turns how people work into tasks that AI carries out for them: capturing know-how from recordings,
+        building tasks, and running them on the Customer's computers or on Tasks.AI.</p>
+      <h2>2. Accounts and people</h2>
+      <p>The Customer is an organization. Its Admins decide who joins and with which role, and are responsible for the
+        people they invite. Each person keeps their own sign-in secure.</p>
+      <h2>3. Plans and seats</h2>
+      <ul><li>Each plan has a monthly platform fee and limits, as shown on the pricing page.</li>
+        <li>Each person takes a seat by role: Builder (Admins included) or Runner.</li></ul>
+      <h2>4. Credit</h2>
+      <p>Credit pays for the AI the Customer's work uses on Tasks.AI, at what it costs us. Each purchase is valid 12 months
+        from purchase, the oldest used first. Credit has no cash value and is not transferable.</p>
+      <h2>5. Payment and taxes</h2>
+      <p>Fees are in US dollars, billed monthly in advance; seat changes are prorated. Card payments are processed by Stripe.
+        Invoices are due in 30 days. Prices exclude taxes; the Customer pays applicable taxes, or self-accounts for them under
+        reverse charge. If a payment is 14 days overdue, new runs may pause until it is paid.</p>
+      <h2>6. Changes and cancellation</h2>
+      <p>The Customer may change plan or cancel at any time, as set out in the <a href="#refunds">refund and cancellation policy</a>.
+        We give 30 days' notice of a price change.</p>
+      <h2>7. Your content</h2>
+      <p>Recordings, tasks, inputs and outputs are the Customer's. We use them only to provide the service, never to train
+        models, and never sell them. The Customer may export or delete them.</p>
+      <h2>8. Acceptable use</h2>
+      <p>The Customer will not use Tasks.AI to break the law, to access systems or accounts it isn't allowed to, to send spam,
+        or to record people without telling them and having their agreement where the law requires it.</p>
+      <h2>9. AI output and approvals</h2>
+      <p>AI can be wrong. Tasks.AI asks a person before risky actions and records what each run did; the Customer remains
+        responsible for actions approved in its name and for checking results before relying on them.</p>
+      <h2>10. Third-party services</h2>
+      <p>Tasks reach the Customer's own accounts and sites. A task run on a person's own Claude plan is also governed by
+        their agreement with Anthropic.</p>
+      <h2>11. Confidentiality and data protection</h2>
+      <p>Each party keeps the other's confidential information confidential. Personal data is handled as in the
+        <a href="#privacy">Privacy Policy</a> and, on request, a Data Processing Agreement.</p>
+      <h2>12. Warranties</h2>
+      <p>We provide the service with reasonable care. Otherwise it is provided "as is", to the extent the law allows.</p>
+      <h2>13. Liability</h2>
+      <p>Neither party is liable for indirect or consequential losses. Each party's total liability is limited to the fees
+        paid in the 12 months before the claim, except for payment obligations and breaches of confidentiality.</p>
+      <h2>14. Suspension and termination</h2>
+      <p>We may suspend use that breaks section 8 or puts the service at risk, with notice where we can. On termination,
+        the Customer may export its data for 30 days, after which we delete it.</p>
+      <h2>15. General</h2>
+      <p>Delaware law governs these terms. We will notify Admins of material changes 30 days before they apply.
+        Contact: <span class="mono">contact@tasks.ai</span>.</p>
+    </article>
+
+    <article data-doc="privacy">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Draft update of the policy of October 28, 2026</p>
+      <p class="draft">Draft for legal review. The policy in force today is the one at tasks.ai/privacy.html.</p>
+      <p>Tasks.AI Inc. (<span class="fill">registered address</span>) provides Tasks.AI. This page says what we hold, why,
+        who else sees it, where it is kept and how to have it deleted.</p>
+      <h2>1. What we collect</h2>
+      <ul><li><b>Your account:</b> name, email, your organization and role.</li>
+        <li><b>Recordings</b> you upload, their transcripts, frames from videos, and the tasks and quotes found in them.</li>
+        <li><b>What you build and ask for:</b> tasks, versions, chat instructions, Telegram messages if connected.</li>
+        <li><b>A record of each run</b> and the documents given to it; emails forwarded to a task's address.</li>
+        <li><b>Billing:</b> the organization's name, address, VAT number and invoices. Card details are held by Stripe, never by us.</li></ul>
+      <p>We do not collect your passwords for other sites or your browser's cookies.</p>
+      <h2>2. Why</h2>
+      <p>To provide the service you asked for and to bill for it. No advertising, no profiling, no sale of data, no training of models.</p>
+      <h2>3. Who else sees it</h2>
+      <p>The services listed on <a href="#subprocessors">Subprocessors</a>, each only for what it does.</p>
+      <h2>4. Where it is stored</h2>
+      <p>On Amazon Web Services in Ireland (eu-west-1). Model requests may be processed where the provider runs the model.</p>
+      <h2>5. How long we keep it</h2>
+      <ul><li>A recording file: deleted once transcribed. Transcripts and quotes: until you delete the source or the project.</li>
+        <li>Server logs: 14 days. Invoices: as long as tax law requires (typically 7 years).</li>
+        <li>Everything else: while your account and project exist, or 30 days after you leave.</li></ul>
+      <h2>6. Recording other people</h2>
+      <p>If you upload an interview, you tell the people in it, and have their agreement where the law requires. Anyone in a
+        recording can ask us to remove it.</p>
+      <h2>7. Your rights</h2>
+      <p>Ask for a copy of your data, a correction, or deletion at <span class="mono">contact@tasks.ai</span>; we act within
+        30 days. EU, UK and California residents have rights under GDPR, UK GDPR and CCPA; we honour them for everyone.</p>
+      <h2>8. This website</h2>
+      <p>No cookies and no analytics. Fonts load from Google Fonts, which receives your IP address.</p>
+      <h2>9. Changes</h2>
+      <p>We update the date at the top and tell Admins of material changes in advance.</p>
+    </article>
+
+    <article data-doc="refunds">
+      <h1>Refunds and cancellation</h1>
+      <p class="meta">Proposed · to be decided</p>
+      <p class="draft">Proposed rules, waiting for the product decision and legal review.</p>
+      <ul>
+        <li><b>Cancel any time</b> from Billing. The plan stays until the end of the month already paid; no partial refunds.</li>
+        <li><b>Downgrades</b> (a cheaper plan, fewer seats) apply from the next month. Upgrades apply at once, the difference prorated.</li>
+        <li><b>Unused credit packs</b> can be refunded within 14 days of purchase if none of the pack was used.</li>
+        <li><b>A refund or a chargeback removes the credit</b> it bought.</li>
+        <li><b>Credit expires</b> 12 months after purchase and is not refundable after that.</li>
+        <li><b>If we end the service</b> for reasons other than a breach, we refund the unused part of the month and unused credit.</li>
+      </ul>
+      <p>Questions: <span class="mono">contact@tasks.ai</span>.</p>
+    </article>
+
+    <article data-doc="subprocessors">
+      <h1>Subprocessors</h1>
+      <p class="meta">Draft · November 2026</p>
+      <p>The services that process data on our behalf, and what for.</p>
+      <div class="table-scroll">
+        <table class="sub">
+          <thead><tr><th scope="col">Service</th><th scope="col">What for</th><th scope="col">Where</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon Web Services</td><td>Servers, database, files, inbound email, cloud runs; models through Amazon Bedrock</td><td>Ireland (EU); Bedrock region per model</td></tr>
+            <tr><td>OpenRouter</td><td>Routes model requests to the provider serving the model</td><td>United States; provider's location</td></tr>
+            <tr><td>Clerk</td><td>Sign-in and the members of each organization</td><td>United States</td></tr>
+            <tr><td>Stripe</td><td>Payments, invoices and tax</td><td>United States</td></tr>
+            <tr><td>Sentry</td><td>Error reports from the app</td><td>EU</td></tr>
+            <tr><td>Telegram</td><td>Messages to the Tasks.AI bot, only if you connect it</td><td>Telegram's</td></tr>
+            <tr><td>GitHub</td><td>A project's tasks, only if its owner attaches a repository</td><td>United States</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</div>
 </main>
-</noscript>
-</body>
-</html>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="#home" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a><p>Teach once. Automate forever.</p></div>
+      <div><h4>Product</h4><a href="#home">Overview</a><a href="#pricing">Pricing</a><a href="#security">Security</a><a href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a></div>
+      <div><h4>Company</h4><a href="#company">About and contact</a><a href="#subprocessors">Subprocessors</a></div>
+      <div><h4>Legal</h4><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a><a href="#refunds">Refunds</a></div>
+    </div>
+    <div class="base"><span>© 2026 Tasks.AI Inc., a Delaware corporation · <span class="fill">address</span></span><span>contact@tasks.ai</span></div>
+  </div>
+</footer>
+
+<script src="assets/lucide.min.js"></script>
+<script>
+(() => {
+  const views = [...document.querySelectorAll("[data-view]")];
+  const docs = [...document.querySelectorAll("[data-doc]")];
+  const known = new Set(views.flatMap(v => v.dataset.view.split(" ")));
+  function show() {
+    const name = (location.hash || "#home").slice(1);
+    const v = known.has(name) ? name : "home";
+    views.forEach(el => el.classList.toggle("on", el.dataset.view.split(" ").includes(v)));
+    docs.forEach(d => { d.hidden = d.dataset.doc !== v; });
+    document.querySelectorAll(".nav a, .doc nav a").forEach(a => {
+      if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+    window.scrollTo(0, 0);
+  }
+  const nav = document.getElementById("nav"), menuBtn = document.getElementById("menu-btn");
+  menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(o)); });
+  window.addEventListener("hashchange", show);
+  show();
+
+  // Audience tabs
+  const tabs = [...document.querySelectorAll('.aud-tabs [role="tab"]')];
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  }));
+
+  // Pricing estimate
+  const P = { team: 100, business: 1000, enterprise: 5000 };
+  const LIMIT = { team: [0, 10], business: [10, 500], enterprise: [500, Infinity] };
+  const $ = id => document.getElementById(id);
+  const usd = n => "$" + n.toLocaleString("en-US");
+  const num = el => { const n = Math.floor(Number(el.value)); return Number.isFinite(n) && n > 0 ? n : 0; };
+  function calc() {
+    const plan = $("c-plan").value, b = num($("c-builders")), r = num($("c-runners"));
+    $("o-plat").textContent = usd(P[plan]);
+    $("o-bl").textContent = `${b} Builder${b === 1 ? "" : "s"} × $20`; $("o-b").textContent = usd(b * 20);
+    $("o-rl").textContent = `${r} Runner${r === 1 ? "" : "s"} × $10`; $("o-r").textContent = usd(r * 10);
+    $("o-t").textContent = usd(P[plan] + b * 20 + r * 10);
+    const people = b + r, [lo, hi] = LIMIT[plan], w = $("o-warn");
+    if (people > hi) { w.textContent = `Team holds up to 10 people; ${people} need Business.`; w.hidden = false; }
+    else if (plan === "business" && people > 500) { w.textContent = `Over 500 people: Enterprise fits better.`; w.hidden = false; }
+    else w.hidden = true;
+  }
+  $("calc").addEventListener("input", calc);
+  $("calc").addEventListener("submit", e => e.preventDefault());
+  calc();
+
+  // Request access form
+  const af = $("acc-form");
+  af.addEventListener("submit", e => {
+    e.preventDefault();
+    const req = ["a-name", "a-email", "a-company"].map($);
+    let bad = null;
+    req.forEach(el => { const ok = el.value.trim() && (el.type !== "email" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.setAttribute("aria-invalid", String(!ok)); if (!ok && !bad) bad = el; });
+    const err = $("a-err");
+    if (bad) { err.textContent = "Please fill in your name, a valid work email and your company."; err.hidden = false; bad.focus(); return; }
+    err.hidden = true;
+    const v = id => $(id).value.trim();
+    const body = `Name: ${v("a-name")}\nEmail: ${v("a-email")}\nCompany: ${v("a-company")}\nRole: ${v("a-role") || "-"}\nCompany size: ${v("a-size") || "-"}\n\n${v("a-msg")}`;
+    const href = "mailto:contact@tasks.ai?subject=" + encodeURIComponent("Demo request: " + v("a-company")) + "&body=" + encodeURIComponent(body);
+    $("acc-mailto").href = href; $("acc-done-mail").textContent = v("a-email");
+    af.hidden = true; $("acc-done").hidden = false;
+    try { window.open(href, "_blank"); } catch (x) {}
+  });
+
+  // Copy the contact address
+  $("copy-mail").addEventListener("click", () => {
+    const t = $("mail").textContent, btn = $("copy-mail");
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
+    try { navigator.clipboard.writeText(t).then(done, () => { getSelection().selectAllChildren($("mail")); }); }
+    catch (e) { getSelection().selectAllChildren($("mail")); }
+  });
+})();
+
+// ---------- The demo ----------
+(() => {
+  const $ = id => document.getElementById(id);
+  const app = $("app"); if (!app) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tabs = [...document.querySelectorAll(".demo-tabs [role=tab]")];
+  const panes = [...app.querySelectorAll("[data-s]")];
+  const msgs = $("msgs"), ask = $("ask"), typing = $("typing"), cap = $("demo-cap");
+  const CAPS = [
+    "One sentence in. A task out.",
+    "Monday, 8:00. It runs as her, and asks before sending.",
+    "Runs, adoption and spend. Live."
+  ];
+  let timers = [], step = 0, auto = true;
+  const later = (ms, fn) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const msg = (who, html) => { const p = document.createElement("div"); p.className = "msg " + who; p.innerHTML = html; msgs.appendChild(p); };
+  function typeOut(text, done) {
+    typing.classList.add("live");
+    if (reduce) { typing.textContent = text; done(); return; }
+    let i = 0; typing.textContent = "";
+    const t = setInterval(() => { typing.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); done(); } }, 22);
+    timers.push(t);
+  }
+  function resetInput() { typing.classList.remove("live"); typing.textContent = "Say how you do it, or what should change"; }
+  function rail(on) { app.querySelectorAll(".rail .ri").forEach(r => r.classList.toggle("on", r.dataset.r === on)); }
+
+  function show(n, fromUser) {
+    clear(); step = n; if (fromUser) auto = false;
+    tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === n)));
+    panes.forEach(p => p.hidden = Number(p.dataset.s) !== n);
+    msgs.innerHTML = ""; ask.hidden = true; resetInput(); cap.textContent = CAPS[n];
+    $("need").textContent = n === 1 ? "1 needs you" : "Nothing needs you";
+    [play0, play1, play2][n]();
+  }
+
+  function play0() {
+    rail("tasks"); $("convo-title").textContent = "Your conversation";
+    const steps = [...$("s0-steps").children]; steps.forEach(li => li.classList.add("pending"));
+    later(500, () => typeOut("Every Monday I pull last week's leads from our sheet, drop the spam, and email the rest to sales.", () => {
+      later(400, () => {
+        msg("me", "Every Monday I pull last week's leads from our sheet, drop the spam, and email the rest to sales."); resetInput();
+        later(700, () => {
+          steps.forEach((li, i) => later(i * 350, () => li.classList.remove("pending")));
+          later(1500, () => {
+            msg("it", "I wrote it as a task, <b>Weekly leads report</b>: 4 steps, using Google Sheets and Gmail. Which sheet holds the leads?<div class=\"chips\"><span>Leads 2026</span><span>Website forms</span></div>");
+            later(1600, () => { msg("me", "Leads 2026, every Monday at 8."); later(900, () => {
+              msg("it", "Done. Try the draft, then make it live for your team.");
+              if (auto) later(3200, () => show(1));
+            }); });
+          });
+        });
+      });
+    }));
+  }
+
+  function play1() {
+    rail("running"); $("convo-title").textContent = "Your conversation about this run";
+    const rec = [...$("rec").children]; rec.forEach(li => { li.classList.add("pending"); li.classList.remove("wait"); });
+    const state = $("run-state"); state.className = "tone"; state.textContent = "Running";
+    $("claim").textContent = "Sent 12 leads to sales."; $("shows").textContent = "Not sent yet."; $("shows").className = "bad";
+    $("c-running").textContent = "1"; $("c-done").textContent = "41";
+    rec.slice(0, 3).forEach((li, i) => later(500 + i * 700, () => li.classList.remove("pending")));
+    later(2700, () => {
+      rec[3].classList.remove("pending"); rec[3].classList.add("wait");
+      state.className = "tone hold"; state.textContent = "Waiting for you";
+      msg("it", "12 leads this week. The email is ready. I need your yes to send it from your Gmail.");
+      ask.hidden = false;
+      if (auto) later(3000, () => answer(true));
+    });
+  }
+  function answer(yes) {
+    ask.hidden = true; const rec = [...$("rec").children], state = $("run-state");
+    msg("me", yes ? "Yes, send it." : "No.");
+    rec[3].classList.remove("wait");
+    if (yes) {
+      rec[3].querySelector("em").textContent = "Done"; state.className = "tone ok"; state.textContent = "Done";
+      $("claim").textContent = "Sent 12 leads to sales."; $("shows").textContent = "Sent, 9:02, to sales@acme.com."; $("shows").className = "good";
+      $("c-running").textContent = "0"; $("c-done").textContent = "42"; $("need").textContent = "Nothing needs you";
+      later(600, () => msg("it", "Sent. Next run: Monday, 8:00."));
+    } else {
+      rec[3].querySelector("em").textContent = "Not sent"; state.className = "tone"; state.textContent = "Stopped";
+      $("shows").textContent = "Not sent: you said no."; $("c-running").textContent = "0";
+      later(600, () => msg("it", "Not sent. Nothing was done in your name."));
+    }
+    if (auto) later(4000, () => show(1));
+  }
+  $("ask-yes").addEventListener("click", () => { auto = false; clear(); answer(true); });
+  $("ask-no").addEventListener("click", () => { auto = false; clear(); answer(false); });
+  function play2() {
+    rail("activity"); $("convo-title").textContent = "Help";
+    later(600, () => msg("me", "Which project is closest to its budget?"));
+    later(1500, () => msg("it", "<b>Finance close</b>: $180 of its $250 this month, 72%. Admins are told at 80%."));
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => show(Number(t.dataset.step), true)));
+  $("replay").addEventListener("click", () => { auto = true; show(1); });
+  // Start when the demo is on screen.
+  let started = false;
+  const start = () => { if (!started) { started = true; show(1); } };
+  try { new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); start(); } }, { threshold: 0.3 }).observe(app); }
+  catch (e) { start(); }
+  setTimeout(start, 2500);
+  // Resting state before it starts: the finished task.
+})();
+
+// ---------- Governance scenes ----------
+(() => {
+  const btns = [...document.querySelectorAll(".gov-list [role=tab]")];
+  const panes = [...document.querySelectorAll(".gov-stage [data-g]")];
+  const crumb = document.getElementById("g-crumb");
+  const CRUMB = ["Organization settings", "Finance close", "Finance close", "Sales ops", "Finance close", "Organization settings"];
+  if (!btns.length) return;
+  let auto = true, t = null, cur = 0;
+  function show(n) {
+    cur = n;
+    btns.forEach((b, i) => b.setAttribute("aria-selected", String(i === n)));
+    panes.forEach(p => p.hidden = Number(p.dataset.g) !== n);
+    crumb.textContent = CRUMB[n];
+  }
+  btns.forEach((b, i) => b.addEventListener("click", () => { auto = false; clearInterval(t); show(i); }));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    t = setInterval(() => { if (auto) show((cur + 1) % btns.length); }, 6000);
+  }
+  show(0);
+})();
+
+
+// ---------- Icons and motion ----------
+(() => {
+  try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll(".reveal")];
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); } }), { threshold: 0.15 });
+    els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top > innerHeight) { el.classList.add("pre"); io.observe(el); } });
+  }
+  // The governance bar stops once someone picks a scene.
+  document.querySelectorAll(".gov-list [role=tab]").forEach(b => b.addEventListener("click", () => b.parentElement.classList.add("still")));
+  // Restart the bar's animation on each new scene.
+  new MutationObserver(ms => ms.forEach(m => { if (m.attributeName === "aria-selected" && m.target.getAttribute("aria-selected") === "true") {
+    m.target.style.animation = "none"; void m.target.offsetWidth; m.target.style.animation = ""; } }))
+    .observe(document.querySelector(".gov-list") || document.body, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+  // Count the dashboard's figures up when it shows.
+  const kp = document.querySelector('[data-s="2"]');
+  if (kp && !reduce) new MutationObserver(() => { if (!kp.hidden) kp.querySelectorAll(".k b").forEach(b => {
+    const m = b.firstChild && b.firstChild.nodeValue && b.firstChild.nodeValue.match(/^(\$?)(\d+)/); if (!m) return;
+    const end = Number(m[2]), pre = m[1], node = b.firstChild, rest = node.nodeValue.slice(m[0].length); let t0 = null;
+    const step = ts => { t0 = t0 || ts; const k = Math.min(1, (ts - t0) / 900); node.nodeValue = pre + Math.round(end * (1 - Math.pow(1 - k, 3))) + rest; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }); }).observe(kp, { attributes: true, attributeFilter: ["hidden"] });
+})();
+
+
+// ---------- Motion 2 ----------
+(() => {
+  const bar = document.querySelector("header.bar");
+  addEventListener("scroll", () => bar && bar.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  const wrap = document.getElementById("gov-scroll");
+  const btns = [...document.querySelectorAll(".gov-list [role=tab]")];
+  if (!wrap || !btns.length) return;
+  const wide = matchMedia("(min-width: 921px)");
+  let last = -1;
+  function onScroll() {
+    if (!wide.matches || wrap.offsetParent === null) return;
+    const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
+    const k = Math.min(0.999, Math.max(0, -r.top / Math.max(1, span)));
+    const n = Math.floor(k * btns.length), within = (k * btns.length - n) * 100;
+    if (n !== last) { last = n; btns[n].click(); btns[n].parentElement.classList.remove("still"); }
+    btns.forEach((b, i) => b.style.setProperty("--gp", i === n ? within.toFixed(1) + "%" : "0%"));
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  // On wide screens a click scrolls to that screen's place.
+  btns.forEach((b, i) => b.addEventListener("click", e => {
+    if (!wide.matches || !e.isTrusted) return;
+    const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
+    scrollTo({ top: scrollY + r.top + span * (i + 0.5) / btns.length, behavior: "smooth" });
+  }));
+})();
+</script>
+
+</body></html>
