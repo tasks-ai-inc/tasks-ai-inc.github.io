@@ -13,7 +13,7 @@ index.html       the whole site (sections by address fragment)
 privacy.html     the privacy policy in force      (Claude Design export + injected SEO head)
 404.html         unknown address: noindex, sent to "/"
 support.js       Design Components runtime, used by privacy.html only (generated; do not edit)
-assets/          favicon.png, logo_full.png, logo_mark.png, og-cover-launch.png, lucide.min.js
+assets/          favicon.png, logo_full.png, logo_mark.png, og-cover-adoption.png, lucide.min.js
 robots.txt  sitemap.xml  llms.txt  CNAME  .nojekyll   Pages + crawler essentials
 ```
 
