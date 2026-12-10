@@ -96,14 +96,6 @@
   },
   {
    "@type": "Question",
-   "name": "Do you charge VAT?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Tasks.AI Inc. is a US company. Businesses in the EU and UK give their VAT number and pay no VAT to us (reverse charge). US sales tax is added where it applies."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "What does the AI actually cost?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -111,18 +103,6 @@
    }
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "VideoObject",
- "name": "Tasks.ai product demo: from a conversation to a task that runs",
- "description": "A Builder teaches Tasks.ai a task in conversation and makes it live; a Runner runs it and reads what it did, with owners, versions, budgets and a record of every run.",
- "thumbnailUrl": "https://tasks.ai/assets/demo-user-stories-poster.jpg",
- "contentUrl": "https://tasks.ai/assets/demo-user-stories.mp4",
- "uploadDate": "2026-12-10",
- "duration": "PT3M48S"
 }
 </script>
 <style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -142,7 +122,7 @@
       <a href="governance.html">Governance</a>
       <a href="sovereignty.html">Sovereignty</a>
       <a href="#pricing">Pricing</a>
-      <a href="#company">Company</a>
+      <a href="#company">About</a>
     </nav>
     <div class="actions">
       <a class="btn ghost" href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a>
@@ -458,7 +438,6 @@
     <div class="wrap">
       <div class="faq">
         <details><summary>Can we change plan or cancel?</summary><p>Yes, at any time, from Billing.</p></details>
-        <details><summary>Do you charge VAT?</summary><p>Tasks.AI Inc. is a US company. Businesses in the EU and UK give their VAT number and pay no VAT to us (reverse charge). US sales tax is added where it applies.</p></details>
         <details><summary>What does the AI actually cost?</summary><p>What the model providers charge us, with no markup. Each organization sees its spend by project and person, and sets budgets.</p></details>
       </div>
     </div>
@@ -472,14 +451,6 @@
       <div class="sec-head" style="margin-bottom:0">
         <div class="eyebrow">Book a demo</div>
         <h2>Own your AI adoption.</h2>
-        <p class="lead">Tell us about your team. We'll get back to you within one business day to set up a walkthrough on your own work.</p>
-        <div class="acc-video">
-          <p class="muted">Watch it end to end, 3 min 48</p>
-          <video class="demo-video" controls preload="none" playsinline poster="assets/demo-user-stories-poster.jpg" aria-label="Tasks.ai product demo: a Builder creates a task, a Runner runs it">
-            <source src="assets/demo-user-stories.mp4" type="video/mp4">
-            Your browser cannot play this video. <a href="assets/demo-user-stories.mp4">Open it directly.</a>
-          </video>
-        </div>
       </div>
       <form class="calc acc-form" id="acc-form" novalidate>
         <div class="hp" aria-hidden="true"><label for="a-site">Leave this field empty<input id="a-site" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -488,7 +459,7 @@
           <label for="a-email">Work email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
           <label for="a-company">Company<input id="a-company" name="company" type="text" autocomplete="organization" required></label>
           <label for="a-role">Role<select id="a-role" name="role"><option value="">Choose one</option><option>CEO / Founder</option><option>CTO / CIO / IT</option><option>Operations</option><option>Finance</option><option>Sales</option><option>HR</option><option>Other</option></select></label>
-          <label for="a-size">Company size<select id="a-size" name="size"><option value="">Choose one</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–2,000</option><option>2,000+</option></select></label>
+          <label for="a-size">Company or department size (where Tasks.AI will be used)<select id="a-size" name="size"><option value="">Choose one</option><option>1–10</option><option>11–100</option><option>101–1,000</option><option>1,001–5,000</option><option>5,000+</option></select></label>
           <label for="a-msg">What would you hand over first? <span class="hint">optional</span><textarea id="a-msg" name="message" rows="4"></textarea></label>
           <p class="warn" id="a-err" hidden></p>
           <div><button class="btn primary big" type="submit">Book a demo<i data-lucide="arrow-right"></i></button></div>
@@ -497,7 +468,7 @@
       <div class="tile" id="acc-done" hidden style="grid-column:2">
         <span class="k">Request received</span><h3>Thanks, we'll be in touch.</h3>
         <p>We'll reply to <b id="acc-done-mail"></b> within one business day.</p>
-        <p class="muted" id="acc-mail-note" hidden>The request may not have gone through. Please <a id="acc-mailto" href="mailto:contact@tasks.ai">send it by email</a>.</p>
+        <p class="muted" id="acc-mail-note" hidden>The request may not have gone through. Please try again in a few minutes.</p>
       </div>
     </div>
   </section>
@@ -508,18 +479,17 @@
   <section class="band tight">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Company</div>
+        <div class="eyebrow">About</div>
         <h2>Talk to us.</h2>
-        <p class="lead">Demos, security reviews, invoices, partnerships.</p>
-        <div class="h-ctas" style="margin-top:24px"><a class="btn primary big" href="#access">Contact us<i data-lucide="arrow-right"></i></a></div>
+        <div class="h-ctas" style="margin-top:24px"><a class="btn primary big" href="#access">Talk to us<i data-lucide="arrow-right"></i></a></div>
       </div>
       <div class="grid2">
-        <div class="tile"><span class="k">Contact</span><h3>Talk to us</h3>
-          <p>Sales, invoices, security questions, or a demo on your own work. Send us a message with the form, or write to us directly.</p>
-          <div class="copy-row"><span class="mono" id="mail">contact@tasks.ai</span><button type="button" class="copy-btn" id="copy-mail">Copy</button></div></div>
-        <div class="tile"><span class="k">Privacy</span><h3>Your data, in plain words</h3>
-          <p>What we collect, why, and who can see it. Your recordings are never used to train models.</p>
-          <p><a href="privacy.html">Read the Privacy Policy</a></p></div>
+        <div class="tile"><span class="k">Contact</span><h3>Get in touch</h3>
+          <p>Sales, invoices, security questions, or a demo on your own work. Send us a message with the form.</p>
+          <p><a href="#access">Open the form</a></p></div>
+        <div class="tile"><span class="k">Implementation builders</span><h3>Build with us</h3>
+          <p>Help us or our customers turn AI workflows into production reality. Reach out to join Tasks.ai as an implementation builder.</p>
+          <p><a href="#access">Reach out</a></p></div>
       </div>
     </div>
   </section>
@@ -532,10 +502,10 @@
     <div class="cols">
       <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="#home" aria-label="Tasks.AI home"><img src="assets/logo_full_380.png" alt="Tasks.AI" width="380" height="120"></a><p>Teach once. Automate forever.</p></div>
       <div><h4>Product</h4><a href="#home">Overview</a><a href="governance.html">Governance</a><a href="sovereignty.html">Sovereignty</a><a href="#pricing">Pricing</a><a href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a></div>
-      <div><h4>Company</h4><a href="#company">About and contact</a></div>
+      <div><h4>About</h4><a href="#company">About us</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a></div>
     </div>
-    <div class="base"><span>© 2026 Tasks.AI Inc.</span><span><a href="privacy.html">Privacy Policy</a> · contact@tasks.ai</span></div>
+    <div class="base"><span>© 2026 Tasks.AI Inc.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="#access">Contact</a></span></div>
   </div>
 </footer>
 
@@ -600,9 +570,7 @@
     if (bad) { err.textContent = "Please fill in your name, a valid work email and your company."; err.hidden = false; bad.focus(); return; }
     err.hidden = true;
     const v = id => $(id).value.trim();
-    const body = `Name: ${v("a-name")}\nEmail: ${v("a-email")}\nCompany: ${v("a-company")}\nRole: ${v("a-role") || "-"}\nCompany size: ${v("a-size") || "-"}\n\n${v("a-msg")}`;
-    const href = "mailto:contact@tasks.ai?subject=" + encodeURIComponent("Demo request: " + v("a-company")) + "&body=" + encodeURIComponent(body);
-    $("acc-mailto").href = href; $("acc-done-mail").textContent = v("a-email");
+    $("acc-done-mail").textContent = v("a-email");
     af.hidden = true; $("acc-done").hidden = false;
     if ($("a-site").value) return; // a robot filled the hidden field: show the confirmation, send nothing
     const EP = "https://script.google.com/macros/s/AKfycbxRj8Cb8A50flGMChR2IGpTr-zLPoRDin7xzKL31nbapx0CKDRHtPm5dpNOlqGuqnmW7A/exec";
@@ -612,13 +580,6 @@
       .catch(() => { $("acc-mail-note").hidden = false; });
   });
 
-  // Copy the contact address
-  $("copy-mail").addEventListener("click", () => {
-    const t = $("mail").textContent, btn = $("copy-mail");
-    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
-    try { navigator.clipboard.writeText(t).then(done, () => { getSelection().selectAllChildren($("mail")); }); }
-    catch (e) { getSelection().selectAllChildren($("mail")); }
-  });
 })();
 
 // ---------- The demo ----------

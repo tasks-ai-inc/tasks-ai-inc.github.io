@@ -24,4 +24,4 @@ Policy: https://tasks.ai/privacy.html
 ## Links
 - Site: https://tasks.ai/
 - App: https://app.tasks.ai
-- Contact: contact@tasks.ai
+- Contact: form at https://tasks.ai/#access

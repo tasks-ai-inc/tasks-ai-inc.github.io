@@ -37,7 +37,7 @@ GitHub Pages tells browsers to keep every file for 10 minutes, so a phone can sh
 
 ## Calls to action
 
-"Book a demo" opens a form that builds a `mailto:contact@tasks.ai` message; nothing is stored. "Sign in" links to `https://app.tasks.ai`. The earlier lead form and its Google Apps Script backend are gone; `google-apps-script.gs` stays local and unpublished.
+"Book a demo" opens a form that posts the request to a Google Apps Script endpoint (see `google-apps-script.gs`), which stores it in a sheet. No email address is shown on the site: contact goes through this form. "Sign in" links to `https://app.tasks.ai`.
 
 ---
 © 2026 Tasks.AI | All rights reserved.
