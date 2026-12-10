@@ -68,7 +68,7 @@ code, .mono { font-family: var(--mono) }
   .bar .actions .ghost { display: none }
   .menu-btn { display: inline-flex; margin-left: auto }
   .bar .wrap { gap: 12px }
-  .nav.open { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule);
+  .nav.open { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule);
     padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
   .nav.open a { padding-block: 12px; border-top: 1px solid var(--rule) }
 }
@@ -487,7 +487,7 @@ h1, h2, h3, h4 { font-family: var(--disp); font-weight: 700; letter-spacing: -0.
 .app h3, .app .pg { font-family: 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: -0.01em }
 .btn { font-family: var(--body); font-weight: 600; letter-spacing: 0 }
 .mark { display: inline-flex; align-items: center }
-.mark img { height: 38px; width: auto; display: block; filter: invert(1) hue-rotate(180deg) }
+.mark img { height: 46px; width: auto; display: block; filter: invert(1) hue-rotate(180deg) }
 footer.site .mark img { filter: none }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark img { filter: none } }
 :root[data-theme="dark"] .mark img { filter: none }
@@ -589,7 +589,7 @@ footer.site .mark img { filter: none }
 
 /* ---------- Motion 2: tools strip, doors, sticky governance, header ---------- */
 .bar { box-shadow: 0 1px 0 var(--rule) }
-.bar .wrap { height: 64px }
+.bar .wrap { height: 72px }
 .bar.scrolled { box-shadow: 0 6px 24px rgba(19,24,32,.08) }
 .nav a { position: relative }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--brand-text); transform: scaleX(0); transform-origin: left; transition: transform .25s }
@@ -681,3 +681,4 @@ footer.site .mark img { filter: none }
 .pillar-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 600; font-size: 15px }
 .pillar-go svg { width: 16px; height: 16px }
 .screens-solo { padding-block: 0 24px }
+@media (max-width: 860px) { .mark img { height: 40px } .bar .wrap { height: 64px } .nav.open { top: 64px } }
