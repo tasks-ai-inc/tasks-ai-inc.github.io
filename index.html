@@ -108,6 +108,18 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Tasks.ai product demo: from a conversation to a task that runs",
+ "description": "A Builder teaches Tasks.ai a task in conversation and makes it live; a Runner runs it and reads what it did, with owners, versions, budgets and a record of every run.",
+ "thumbnailUrl": "https://tasks.ai/assets/demo-user-stories-poster.jpg",
+ "contentUrl": "https://tasks.ai/assets/demo-user-stories.mp4",
+ "uploadDate": "2026-12-10",
+ "duration": "PT3M48S"
+}
+</script>
 <style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -767,6 +779,10 @@ footer.site .mark img { filter: none }
 .obs b { font-family: var(--disp); font-size: 18px; font-weight: 600; letter-spacing: -0.01em }
 .obs p { color: var(--ink-2); font-size: 15.5px; line-height: 1.5 }
 @media (max-width: 860px) { .obstacles { padding-block: 56px 0 } .obs-grid { grid-template-columns: minmax(0, 1fr) } .obs { padding-right: 0; border-bottom: 1px solid var(--rule) } }
+
+/* ---------- Book a demo: the product video beside the form ---------- */
+.acc-video { margin-top: 32px; display: grid; gap: 10px }
+.demo-video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #07080C; border-radius: var(--r-lg); box-shadow: var(--shadow) }
 </style>
 </head>
 <body>
@@ -1321,6 +1337,13 @@ footer.site .mark img { filter: none }
         <div class="eyebrow">Book a demo</div>
         <h2>Own your AI adoption.</h2>
         <p class="lead">Tell us about your team. We'll get back to you within one business day to set up a walkthrough on your own work.</p>
+        <div class="acc-video">
+          <p class="muted">Watch it end to end, 3 min 48</p>
+          <video class="demo-video" controls preload="none" playsinline poster="assets/demo-user-stories-poster.jpg" aria-label="Tasks.ai product demo: a Builder creates a task, a Runner runs it">
+            <source src="assets/demo-user-stories.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="assets/demo-user-stories.mp4">Open it directly.</a>
+          </video>
+        </div>
       </div>
       <form class="calc acc-form" id="acc-form" novalidate>
         <div class="inputs" style="grid-column:1/-1">
