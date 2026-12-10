@@ -670,6 +670,14 @@ footer.site .mark img { filter: none }
 .door b { text-wrap: balance }
 .h-sub h2, .cta-band h2 { text-wrap: balance }
 @media (max-width: 680px) { .top-r { display: none } .app-top .crumb { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } }
+
+.h-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 20px }
+.h-hero .h-row .h-lead { margin: 0; flex: 1 1 auto; max-width: none }
+.h-hero .h-row .h-ctas { margin-top: 0; flex: none }
+.pillars { margin-top: 36px }
+.h-hero { padding-block: 36px 24px }
+.h-hero .h-kicker { margin-bottom: 18px }
+@media (max-width: 860px) { .h-hero { padding-block: 24px 16px } }
 </style>
 </head>
 <body>
@@ -699,9 +707,11 @@ footer.site .mark img { filter: none }
     <div class="wrap">
       <p class="h-kicker"><span class="kdot"></span>Teach once. Automate forever.</p>
       <h1 class="h-title">Own your <em>AI adoption</em></h1>
-      <p class="h-lead" style="max-width:none">Tasks.ai puts you in control of your AI adoption, through <strong>governance</strong> and <strong>sovereignty</strong>.</p>
-      <div class="h-ctas">
+      <div class="h-row">
+        <p class="h-lead">Tasks.ai puts you in control of your AI adoption, through <strong>governance</strong> and <strong>sovereignty</strong>.</p>
+        <div class="h-ctas">
         <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
       </div>
       <div class="pillars">
         <div class="pillar">
