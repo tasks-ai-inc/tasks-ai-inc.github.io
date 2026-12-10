@@ -379,17 +379,17 @@
         <p class="lead">Platform + seats + the AI you use, at cost.</p>
       </div>
       <div class="plans">
-        <div class="plan"><div><h3>Team</h3><p class="who">For a team getting started, up to 10 people.</p></div>
+        <div class="plan"><div><h3>Team</h3><p class="who">For a team getting started, up to 5 people.</p></div>
           <div class="price">$100<small> / month</small></div>
-          <ul><li>Up to 10 people</li><li>3 projects</li><li>Build and run tasks</li><li>Budget for the organization</li><li class="no">Recordings into tasks</li></ul>
+          <ul><li>Up to 5 people</li><li>3 projects</li><li>Build and run tasks</li><li>Budget for the organization</li><li class="no">Recordings into tasks</li></ul>
           <a class="btn ghost" href="#access">Book a demo</a></div>
         <div class="plan hl"><div><h3>Business</h3><p class="who">For departments and mid-size organizations.</p></div>
           <div class="price">$1,000<small> / month</small></div>
-          <ul><li>10 to 500 people</li><li>Unlimited projects</li><li>Recordings into tasks</li><li>Budgets by project and person</li><li>Pay by card or invoice</li></ul>
+          <ul><li>6 to 100 people</li><li>Unlimited projects</li><li>Recordings into tasks</li><li>Budgets by project and person</li><li>Pay by card or invoice</li></ul>
           <a class="btn primary" href="#access">Book a demo</a></div>
         <div class="plan"><div><h3>Enterprise</h3><p class="who">For large organizations with their own rules.</p></div>
           <div class="price">$5,000<small> / month</small></div>
-          <ul><li>500 people and more</li><li>Everything in Business</li><li>Paid by invoice</li><li><span>Your own model keys or Bedrock <span class="tag-soon">soon</span></span></li></ul>
+          <ul><li>101 to 500 people</li><li>Everything in Business</li><li>Paid by invoice</li><li><span>Your own model keys or Bedrock <span class="tag-soon">soon</span></span></li></ul>
           <a class="btn ghost" href="#access">Book a demo</a></div>
         <div class="plan"><div><h3>Sovereign</h3><p class="who">Where data and models must stay in your hands.</p></div>
           <div class="price">Custom</div>
@@ -442,7 +442,7 @@
           <thead><tr><th scope="col"></th><th scope="col">Team</th><th scope="col">Business</th><th scope="col">Enterprise</th><th scope="col">Sovereign</th></tr></thead>
           <tbody>
             <tr><th scope="row">Platform, a month</th><td>$100</td><td>$1,000</td><td>$5,000</td><td>Custom</td></tr>
-            <tr><th scope="row">People</th><td>up to 10</td><td>10 to 500</td><td>500 and more</td><td>any</td></tr>
+            <tr><th scope="row">People</th><td>up to 5</td><td>6 to 100</td><td>101 to 500</td><td>any</td></tr>
             <tr><th scope="row">Projects</th><td>3</td><td>unlimited</td><td>unlimited</td><td>unlimited</td></tr>
             <tr><th scope="row">Recordings into tasks</th><td>–</td><td>yes</td><td>yes</td><td>yes</td></tr>
             <tr><th scope="row">Budgets</th><td>organization</td><td>by project and person</td><td>by project and person</td><td>by project and person</td></tr>
@@ -568,7 +568,8 @@
 
   // Pricing estimate
   const P = { team: 100, business: 1000, enterprise: 5000 };
-  const LIMIT = { team: [0, 10], business: [10, 500], enterprise: [500, Infinity] };
+  const LIMIT = { team: [0, 5], business: [5, 100], enterprise: [100, 500] };
+  const NEXT = { team: "Business", business: "Enterprise", enterprise: "Sovereign" };
   const $ = id => document.getElementById(id);
   const usd = n => "$" + n.toLocaleString("en-US");
   const num = el => { const n = Math.floor(Number(el.value)); return Number.isFinite(n) && n > 0 ? n : 0; };
@@ -579,8 +580,8 @@
     $("o-rl").textContent = `${r} Runner${r === 1 ? "" : "s"} × $10`; $("o-r").textContent = usd(r * 10);
     $("o-t").textContent = usd(P[plan] + b * 20 + r * 10);
     const people = b + r, [lo, hi] = LIMIT[plan], w = $("o-warn");
-    if (people > hi) { w.textContent = `Team holds up to 10 people; ${people} need Business.`; w.hidden = false; }
-    else if (plan === "business" && people > 500) { w.textContent = `Over 500 people: Enterprise fits better.`; w.hidden = false; }
+    const name = plan[0].toUpperCase() + plan.slice(1);
+    if (people > hi) { w.textContent = `${name} holds up to ${hi} people; ${people} need ${NEXT[plan]}.`; w.hidden = false; }
     else w.hidden = true;
   }
   $("calc").addEventListener("input", calc);
