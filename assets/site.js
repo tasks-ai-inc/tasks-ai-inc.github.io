@@ -64,6 +64,7 @@
   function onScroll() {
     if (!wide.matches || wrap.offsetParent === null) return;
     const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
+    if (span < 200) return; // the block is not taller than the screen: scenes change by click or on their own
     const k = Math.min(0.999, Math.max(0, -r.top / Math.max(1, span)));
     const n = Math.floor(k * btns.length), within = (k * btns.length - n) * 100;
     if (n !== last) { last = n; btns[n].click(); btns[n].parentElement.classList.remove("still"); }
@@ -74,6 +75,7 @@
   btns.forEach((b, i) => b.addEventListener("click", e => {
     if (!wide.matches || !e.isTrusted) return;
     const r = wrap.getBoundingClientRect(), span = r.height - innerHeight;
+    if (span < 200) return;
     scrollTo({ top: scrollY + r.top + span * (i + 0.5) / btns.length, behavior: "smooth" });
   }));
 })();

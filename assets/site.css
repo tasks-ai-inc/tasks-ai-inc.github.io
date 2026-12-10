@@ -611,8 +611,7 @@ footer.site .mark img { filter: none }
 .door-go svg { transition: transform .25s } .door:hover .door-go svg { transform: translateX(5px) }
 @media (max-width: 760px) { .doors .wrap { grid-template-columns: 1fr } }
 @media (min-width: 921px) {
-  .gov-scroll { height: 420vh; position: relative }
-  .gov-scroll .gov-grid { position: sticky; top: max(calc(env(safe-area-inset-top, 0px) + 96px), calc(50vh - 240px)) }
+  .gov-scroll { position: relative }
   .gov-list button span { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s, opacity .35s }
   .gov-list button[aria-selected="true"] span { max-height: 40px; opacity: 1 }
   .gov-list button[aria-selected="true"]::after { animation: none; height: var(--gp, 0%) }
@@ -663,7 +662,7 @@ footer.site .mark img { filter: none }
 /* ---------- Screens taken from the product demo ---------- */
 .shot { margin: 0; display: grid; gap: 10px; align-content: start }
 .shot figcaption b { color: var(--ink); font-weight: 600 }
-.screens { padding-block: 40px 0 }
+.screens { padding-block: 40px 40px }
 .screens-grid { display: grid; grid-template-columns: minmax(0, 39fr) minmax(0, 61fr); gap: 24px; align-items: start }
 @media (max-width: 860px) { .screens-grid { grid-template-columns: minmax(0, 1fr) } }
 .shot .frame { border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow); overflow: hidden; background: #fff }
