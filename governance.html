@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance | Tasks.AI</title>
+<meta name="description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tasks.ai/governance.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#07080C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tasks.AI">
+<meta property="og:title" content="Governance | Tasks.AI">
+<meta property="og:description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
+<meta property="og:url" content="https://tasks.ai/governance.html">
+<meta property="og:image" content="https://tasks.ai/assets/og-cover-launch.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Governance | Tasks.AI">
+<meta name="twitter:description" content="Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.">
+<meta name="twitter:image" content="https://tasks.ai/assets/og-cover-launch.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://tasks.ai/governance.html#page", "name": "Governance | Tasks.AI", "url": "https://tasks.ai/governance.html", "description": "Roles, versions, access and budgets for every AI task, with a record of what each run did. Tasks.ai lets you decide who does what with AI.", "isPartOf": {"@id": "https://tasks.ai/#website"}, "inLanguage": "en"}</script>
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/">Product</a>
+      <a href="governance.html" aria-current="page">Governance</a>
+      <a href="sovereignty.html">Sovereignty</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#company">Company</a>
+    </nav>
+    <div class="actions">
+      <a class="btn ghost" href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a>
+      <a class="btn primary" href="/#access">Book a demo</a>
+    </div>
+    <button class="btn ghost menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="sec-hero">
+    <div class="wrap">
+      <h1>Governance</h1>
+      <p>Decide who does what with AI: roles, versions, access and budgets, with a record of every run.</p>
+    </div>
+  </section>
+  <section class="gov" id="gov">
+    <div class="wrap">
+      <div class="gov-head reveal">
+        <h2>Every AI task, under control.</h2>
+        <p>Owners, versions, access, budgets and a full record. The controls you expect from any system that touches your data.</p>
+      </div>
+      <div class="gov-scroll" id="gov-scroll"><div class="gov-grid">
+        <div class="gov-list" role="tablist" aria-label="Governance">
+          <button type="button" role="tab" aria-selected="true" data-g="0"><i data-lucide="users"></i><b>Roles</b><span>Admin, Builder, Runner. Set per project.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="1"><i data-lucide="git-branch"></i><b>Versions</b><span>Nothing goes live without its owner.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="2"><i data-lucide="shield-check"></i><b>Access</b><span>Each task lists what it may touch.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="3"><i data-lucide="message-square-plus"></i><b>Change requests</b><span>Users ask. Owners decide.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="4"><i data-lucide="scan-eye"></i><b>Audit trail</b><span>What the AI said it did. What it did.</span></button>
+          <button type="button" role="tab" aria-selected="false" data-g="5"><i data-lucide="gauge"></i><b>Budgets</b><span>Per person, per project. Alert, then stop.</span></button>
+        </div>
+
+        <div class="app gov-app">
+          <div class="app-top"><span class="org"><i>A</i>Acme</span><span class="crumb">Dashboard <em>/</em> <b id="g-crumb">Organization settings</b></span></div>
+          <div class="stage gov-stage">
+            <!-- 0 People -->
+            <div class="pane-main" data-g="0">
+              <h3 class="pg">People</h3>
+              <p class="sub">Acme · 40 people · Business</p>
+              <div class="card tbl">
+                <div class="tr th"><span>Person</span><span>Seat</span><span>Know-how</span><span>Projects</span></div>
+                <div class="tr"><span>Claire Martin</span><span><i class="tone">Admin</i></span><span>Curate</span><span>All</span></div>
+                <div class="tr"><span>David Chen</span><span><i class="tone">Builder</i></span><span>Read</span><span>Finance close · owner</span></div>
+                <div class="tr"><span>Sofia Ruiz</span><span><i class="tone">Builder</i></span><span>None</span><span>Sales ops · editor</span></div>
+                <div class="tr"><span>Tom Becker</span><span><i class="tone grey">Runner</i></span><span>None</span><span>Sales ops · member</span></div>
+                <div class="tr"><span>Amina Diallo</span><span><i class="tone grey">Runner</i></span><span>None</span><span>Finance close · member</span></div>
+              </div>
+              <div class="note-row"><span class="ask-inline">Make Tom a Builder? $20 instead of $10 a month.</span><span class="b pri">Make Builder</span><span class="b">Cancel</span></div>
+            </div>
+            <!-- 1 Versions -->
+            <div class="pane-main" data-g="1" hidden>
+              <h3 class="pg">Invoice matching · History</h3>
+              <p class="sub">Finance close · owner David Chen</p>
+              <div class="card">
+                <div class="ver live"><b>Live since Nov 12</b><span>Made live by David Chen · answers 2 requests</span><i class="tone ok">Live</i></div>
+                <div class="ver"><b>Nov 3</b><span>Made live by David Chen</span><i class="tone grey">Earlier</i></div>
+                <div class="ver"><b>Oct 21</b><span>Made live by Claire Martin · first version</span><i class="tone grey">Earlier</i></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Sofia's edit · not live</p>
+                <p class="sub2">Adds a step: write the exceptions to the shared folder.</p>
+                <p class="sub2">It will reach <b>a new folder</b>: Finance / Exceptions.</p>
+                <div class="btns"><span class="b pri">Make live</span><span class="b">Try the draft</span></div>
+              </div>
+            </div>
+            <!-- 2 Reach -->
+            <div class="pane-main" data-g="2" hidden>
+              <h3 class="pg">Invoice matching · Settings</h3>
+              <p class="sub">What it may reach</p>
+              <div class="card tbl">
+                <div class="tr th two"><span>Site or tool</span><span>Allowed</span></div>
+                <div class="tr two"><span>erp.acme.com</span><span><i class="tone ok">Yes</i></span></div>
+                <div class="tr two"><span>Google Drive · Finance</span><span><i class="tone ok">Yes</i></span></div>
+                <div class="tr two"><span>Gmail · send</span><span><i class="tone hold">Asks each run</i></span></div>
+                <div class="tr two"><span>Where it can run</span><span>Only on people's own computers</span></div>
+              </div>
+              <div class="ask static"><p class="lblw">Your call</p><p>This run wants to open <b>supplier-portal.com</b>, which the task doesn't list.</p>
+                <div class="ask-btns"><span class="b pri">Allow for this run</span><span class="b">No</span></div></div>
+            </div>
+            <!-- 3 Change requests -->
+            <div class="pane-main" data-g="3" hidden>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub">Sales ops · requests from the people who run it</p>
+              <div class="card">
+                <p class="lblc">Change request · from Tom Becker</p>
+                <p class="sub2">“Leave out the leads from our partners, they go to a different team.”</p>
+                <p class="sub2">Sent after <b>his run of Nov 17</b>, attached.</p>
+                <div class="btns"><span class="b pri">Work on it</span><span class="b">Decline…</span></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Make live answers</p>
+                <p class="sub2"><span class="tone ok">Done</span> Leave out partner leads · Tom Becker</p>
+                <p class="sub2"><span class="tone grey">Open</span> Add a weekly total · Amina Diallo</p>
+              </div>
+            </div>
+            <!-- 4 Activity -->
+            <div class="pane-main" data-g="4" hidden>
+              <h3 class="pg">Activity</h3>
+              <p class="sub">Everyone's runs · Finance close</p>
+              <div class="card tbl">
+                <div class="tr th"><span>Run</span><span>By</span><span>Where</span><span>State</span></div>
+                <div class="tr"><span>Invoice matching</span><span>Amina Diallo</span><span>Her computer</span><span><i class="tone ok">Done</i></span></div>
+                <div class="tr"><span>Expense check</span><span>Schedule · David</span><span>Cloud</span><span><i class="tone ok">Done</i></span></div>
+                <div class="tr"><span>Invoice matching</span><span>Tom Becker</span><span>His computer</span><span><i class="tone hold">Waiting</i></span></div>
+                <div class="tr"><span>Supplier onboarding</span><span>Sofia Ruiz</span><span>Cloud</span><span><i class="tone bad">Not done</i></span></div>
+              </div>
+              <div class="claim card">
+                <div><span>Supplier onboarding · what it reported</span><b>Created the supplier in the ERP.</b></div>
+                <div><span>What the record shows</span><b class="bad">No call to the ERP was made.</b></div>
+              </div>
+            </div>
+            <!-- 5 Budgets -->
+            <div class="pane-main" data-g="5" hidden>
+              <h3 class="pg">Budgets</h3>
+              <p class="sub">Acme · November</p>
+              <div class="card">
+                <div class="bud"><span>Acme</span><b>$412 of $1,000</b><div class="meter"><i style="width:41%"></i></div></div>
+                <div class="bud"><span>Finance close</span><b>$180 of $250</b><div class="meter w"><i style="width:72%"></i></div></div>
+                <div class="bud"><span>Sofia Ruiz</span><b>$50 of $50</b><div class="meter s"><i style="width:100%"></i></div></div>
+              </div>
+              <div class="card stopc"><p class="lblc">Sofia's runs are stopped: her budget is spent.</p>
+                <p class="sub2">Sofia asked for $25 more.</p>
+                <div class="btns"><span class="b pri">Give $25 more</span><span class="b">Not now</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="screens">
+    <div class="wrap">
+      <div class="screens-grid">
+        <figure class="shot"><div class="frame"><img src="assets/shots/02-asks-first.jpg" alt="A task asks before it reaches a site it does not list: allow the site, allow its domain, allow any site, or no" width="602" height="410" loading="lazy"></div><figcaption><b>It asks first.</b> A task asks before it reaches a site it does not list.</figcaption></figure>
+        <figure class="shot fade"><div class="frame"><img src="assets/shots/04-what-it-reported.jpg" alt="A finished run: what it reported, its duration and cost, next to its record" width="980" height="425" loading="lazy"></div><figcaption><b>Every run is on the record.</b> What it reported, how long it took, what it cost.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="sheet" id="security">
+    <div class="wrap">
+      <h2>Security, built in</h2>
+      <div class="sheet-grid two">
+        <div class="sheet-col">
+          <h3>Runs</h3>
+          <dl>
+            <dt>Reach</dt><dd>Each task lists its sites, tools and folders</dd>
+            <dt>Anything new</dt><dd>Asked first; a no is final</dd>
+            <dt>On a laptop</dt><dd>As the employee, in a sandbox</dd>
+            <dt>In the cloud</dt><dd>A fresh machine per run</dd>
+            <dt>Record</dt><dd>Every step, next to what the AI reported</dd>
+            <dt>Spend</dt><dd>Budgets per company, project and person</dd>
+          </dl>
+        </div>
+        <div class="sheet-col">
+          <h3>Access</h3>
+          <dl>
+            <dt>Company roles</dt><dd>Admin, Builder, Runner</dd>
+            <dt>Project roles</dt><dd>Owner, editor, member</dd>
+            <dt>Know-how</dt><dd>None, read or curate, per person</dd>
+            <dt>Going live</dt><dd>Only by a task's owners or editors</dd>
+            <dt>Documents</dt><dd>DPA on request</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="sheet-foot">Security questionnaire or a review call: <span class="mono">contact@tasks.ai</span></p>
+    </div>
+  </section>
+  <section class="h-end">
+    <div class="wrap">
+      <h2>Pick one Monday chore. Watch it go away.</h2>
+      <div class="h-ctas">
+        <a class="btn primary big" href="/#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="/" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a><p>Teach once. Automate forever.</p></div>
+      <div><h4>Product</h4><a href="/">Overview</a><a href="governance.html">Governance</a><a href="sovereignty.html">Sovereignty</a><a href="/#pricing">Pricing</a><a href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a></div>
+      <div><h4>Company</h4><a href="/#company">About and contact</a></div>
+      <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a></div>
+    </div>
+    <div class="base"><span>© 2026 Tasks.AI Inc., a Delaware corporation</span><span>contact@tasks.ai</span></div>
+  </div>
+</footer>
+
+<script src="assets/lucide.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

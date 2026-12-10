@@ -11,7 +11,8 @@
 ## Pages (one page, sections by address fragment)
 - https://tasks.ai/ : overview
 - https://tasks.ai/#pricing : plans and seats
-- https://tasks.ai/#security : where a run happens, data, access
+- https://tasks.ai/governance.html : roles, versions, access, budgets, security and the record of every run
+- https://tasks.ai/sovereignty.html : where a run happens, which AI it uses, how your files are kept
 - https://tasks.ai/#company : contact and legal entity
 
 ## Status
