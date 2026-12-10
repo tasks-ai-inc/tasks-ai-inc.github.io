@@ -188,7 +188,7 @@ section.band.tight { padding-block: 64px }
 .tile h3 { font-size: 20px }
 .tile p { color: var(--ink-2) }
 .tile .k { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase }
-.tag-soon { font-family: var(--mono); font-size: 11px; color: var(--wait); background: var(--wait-soft); padding: 2px 7px; border-radius: 999px; margin-left: 6px; letter-spacing: 0.04em; vertical-align: 2px }
+.tag-soon { white-space: nowrap; font-family: var(--mono); font-size: 11px; color: var(--wait); background: var(--wait-soft); padding: 2px 7px; border-radius: 999px; margin-left: 6px; letter-spacing: 0.04em; vertical-align: 2px }
 
 .cta-band { text-align: left }
 .cta-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px }
@@ -507,7 +507,7 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 2; flex: none; vertical-al
 .sic svg { width: 22px; height: 22px }
 .app.mini { transition: transform .3s, box-shadow .3s }
 .app.mini:hover { transform: translateY(-4px) }
-.reveal.pre { opacity: .25; transform: translateY(18px) }
+.reveal.pre { opacity: 1; transform: translateY(18px) }
 .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1) }
 @media (prefers-reduced-motion: reduce) { .h-hero::before { animation: none } .reveal.pre { opacity: 1; transform: none } }
 
@@ -665,6 +665,11 @@ footer.site .mark img { filter: none }
 .pillar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5 }
 .pillar li b { display: block; color: var(--ink); font-weight: 600 }
 @media (max-width: 860px) { .pillars { grid-template-columns: minmax(0, 1fr); margin-top: 36px } }
+
+/* ---------- Phones: nothing in the demo bar is cut off; headline pairs wrap by balance, not by <br> ---------- */
+.door b { text-wrap: balance }
+.h-sub h2, .cta-band h2 { text-wrap: balance }
+@media (max-width: 680px) { .top-r { display: none } .app-top .crumb { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } }
 </style>
 </head>
 <body>
@@ -711,11 +716,11 @@ footer.site .mark img { filter: none }
         </div>
         <div class="pillar">
           <div class="eyebrow"><i data-lucide="key-round"></i>Sovereignty</div>
-          <h2>Your know-how stays yours.</h2>
+          <h2>Your know&#8209;how stays yours.</h2>
           <ul>
-            <li><b>Protection</b> never used to train models, kept in Ireland</li>
             <li><b>No lock-in</b> Claude and other leading models, and you can change AI provider at any time</li>
             <li><b>Your files</b> kept by Tasks.ai, or on your own code host</li>
+            <li><b>Protection</b> never used to train models</li>
           </ul>
         </div>
       </div>
@@ -970,12 +975,12 @@ footer.site .mark img { filter: none }
     <div class="wrap">
       <a class="door reveal" href="#pricing">
         <span class="door-k"><i data-lucide="tag"></i>Pricing</span>
-        <b>From $100 a month.<br>AI at cost.</b>
+        <b>From $100 a month. AI at cost.</b>
         <span class="door-go">See plans<i data-lucide="arrow-right"></i></span>
       </a>
       <a class="door dark reveal" href="#security">
         <span class="door-k"><i data-lucide="shield-check"></i>Security</span>
-        <b>Every run starts in Tasks.AI.<br>Passwords never leave the laptop.</b>
+        <b>Every run starts in Tasks.AI. Passwords never leave the laptop.</b>
         <span class="door-go">How it works<i data-lucide="arrow-right"></i></span>
       </a>
     </div>
@@ -997,7 +1002,7 @@ footer.site .mark img { filter: none }
 
   <section class="h-end">
     <div class="wrap">
-      <h2>Pick one Monday chore.<br>Watch it go away.</h2>
+      <h2>Pick one Monday chore. Watch it go away.</h2>
       <div class="h-ctas">
         <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
       </div>
@@ -1026,11 +1031,11 @@ footer.site .mark img { filter: none }
           <a class="btn primary" href="#access">Book a demo</a></div>
         <div class="plan"><div><h3>Enterprise</h3><p class="who">For large organizations with their own rules.</p></div>
           <div class="price">$5,000<small> / month</small></div>
-          <ul><li>500 people and more</li><li>Everything in Business</li><li>Paid by invoice</li><li>Your own model keys or Bedrock <span class="tag-soon">soon</span></li></ul>
+          <ul><li>500 people and more</li><li>Everything in Business</li><li>Paid by invoice</li><li><span>Your own model keys or Bedrock <span class="tag-soon">soon</span></span></li></ul>
           <a class="btn ghost" href="#access">Book a demo</a></div>
         <div class="plan"><div><h3>Sovereign</h3><p class="who">Where data and models must stay in your hands.</p></div>
           <div class="price">Custom</div>
-          <ul><li>Any size</li><li>Everything in Enterprise</li><li>Models in your own cloud <span class="tag-soon">soon</span></li><li>Contract and terms of your own</li></ul>
+          <ul><li>Any size</li><li>Everything in Enterprise</li><li><span>Models in your own cloud <span class="tag-soon">soon</span></span></li><li>Contract and terms of your own</li></ul>
           <a class="btn ghost" href="#access">Book a demo</a></div>
       </div>
     </div>
@@ -1219,7 +1224,7 @@ footer.site .mark img { filter: none }
       <div class="tile" id="acc-done" hidden style="grid-column:2">
         <span class="k">Request received</span><h3>Thanks, we'll be in touch.</h3>
         <p>We'll reply to <b id="acc-done-mail"></b> within one business day.</p>
-        <p class="muted">If your email app didn't open, <a id="acc-mailto" href="mailto:contact@tasks.ai">send the request by email</a>.</p>
+        <p class="muted" id="acc-mail-note" hidden>The request may not have gone through. Please <a id="acc-mailto" href="mailto:contact@tasks.ai">send it by email</a>.</p>
       </div>
     </div>
   </section>
@@ -1239,7 +1244,7 @@ footer.site .mark img { filter: none }
           <p>Sales, invoices, security questions, or a demo on your own work.</p>
           <div class="copy-row"><span class="mono" id="mail">contact@tasks.ai</span><button type="button" class="copy-btn" id="copy-mail">Copy</button></div></div>
         <div class="tile"><span class="k">Legal entity</span><h3>Tasks.AI Inc.</h3>
-          <p>A Delaware corporation.<br><span class="fill">registered address to fill in</span></p>
+          <p>A Delaware corporation. <span class="fill">registered address to fill in</span></p>
           <p class="muted">Backed by a filed provisional patent, priority date January 23, 2026.</p></div>
       </div>
     </div>
@@ -1459,7 +1464,11 @@ footer.site .mark img { filter: none }
     const href = "mailto:contact@tasks.ai?subject=" + encodeURIComponent("Demo request: " + v("a-company")) + "&body=" + encodeURIComponent(body);
     $("acc-mailto").href = href; $("acc-done-mail").textContent = v("a-email");
     af.hidden = true; $("acc-done").hidden = false;
-    try { window.open(href, "_blank"); } catch (x) {}
+    const EP = "https://script.google.com/macros/s/AKfycbxRj8Cb8A50flGMChR2IGpTr-zLPoRDin7xzKL31nbapx0CKDRHtPm5dpNOlqGuqnmW7A/exec";
+    const reason = `Role: ${v("a-role") || "-"} | Company size: ${v("a-size") || "-"} | ${v("a-msg") || "-"}`;
+    fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ companyName: v("a-company"), name: v("a-name"), email: v("a-email"), reason, source: "website-demo-request" }) })
+      .catch(() => { $("acc-mail-note").hidden = false; });
   });
 
   // Copy the contact address
