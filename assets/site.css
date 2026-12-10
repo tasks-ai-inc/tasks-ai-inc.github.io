@@ -722,3 +722,4 @@ footer.site .mark img { filter: none }
 .mc-call { display: grid; gap: 12px; background: var(--wait-soft); border: 1px solid color-mix(in srgb, var(--wait) 35%, transparent); border-radius: 10px; padding: 16px }
 .mc-ic-warn { background: var(--panel); color: var(--wait) }
 .mc-call-t { color: var(--wait); font-weight: 600 }
+@media (max-width: 860px) { .bar .mark { margin-right: auto } .bar .actions { margin-left: 0 } .menu-btn { margin-left: 0 } }
