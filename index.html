@@ -655,6 +655,16 @@ footer.site .mark img { filter: none }
 .team { transition: transform .3s } .team:hover { transform: translateY(-3px) }
 .team svg { transition: transform .3s } .team:hover svg { transform: rotate(-8deg) scale(1.1) }
 @media (prefers-reduced-motion: reduce) { .mq-track { animation: none } }
+
+/* ---------- Home: governance and sovereignty blocks ---------- */
+.pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px }
+.pillar { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 26px 28px; box-shadow: var(--shadow) }
+.pillar .eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px }
+.pillar .eyebrow svg { width: 18px; height: 18px }
+.pillar h2 { font-size: 24px; margin-bottom: 14px }
+.pillar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.5 }
+.pillar li b { display: block; color: var(--ink); font-weight: 600 }
+@media (max-width: 860px) { .pillars { grid-template-columns: minmax(0, 1fr); margin-top: 36px } }
 </style>
 </head>
 <body>
@@ -684,9 +694,30 @@ footer.site .mark img { filter: none }
     <div class="wrap">
       <p class="h-kicker"><span class="kdot"></span>Teach once. Automate forever.</p>
       <h1 class="h-title">Own your <em>AI adoption</em></h1>
-      <p class="h-lead" style="max-width:62ch">Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.</p>
+      <p class="h-lead" style="max-width:none">Tasks.ai puts you in control of your AI adoption, through <strong>governance</strong> and <strong>sovereignty</strong>.</p>
       <div class="h-ctas">
         <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="eyebrow"><i data-lucide="shield-check"></i>Governance</div>
+          <h2>Decide who does what with AI.</h2>
+          <ul>
+            <li><b>Roles</b> who builds, who runs, who administers</li>
+            <li><b>Tasks and skills</b> who can use which, and which version is live</li>
+            <li><b>Security</b> each task lists what it may reach, and asks first</li>
+            <li><b>Budget</b> set per person and per project</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="eyebrow"><i data-lucide="key-round"></i>Sovereignty</div>
+          <h2>Your know-how stays yours.</h2>
+          <ul>
+            <li><b>Protection</b> never used to train models, kept in Ireland</li>
+            <li><b>No lock-in</b> Claude and other leading models, and you can change AI provider at any time</li>
+            <li><b>Your files</b> kept by Tasks.ai, or on your own code host</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
