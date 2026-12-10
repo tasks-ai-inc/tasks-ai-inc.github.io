@@ -33,7 +33,7 @@ Edit `index.html` directly. It was exported from the Claude Design file "Draft 2
 
 ## Cache
 
-GitHub Pages tells browsers to keep every file for 10 minutes, so a phone can show a new page with an old style sheet. The pages therefore load `assets/site.css`, `assets/icons.js` and `assets/site.js` with a version in the address (`?v=20261210d`): change that date in all four pages whenever one of those three files changes.
+GitHub Pages tells browsers to keep every file for 10 minutes, so a phone can show a new page with an old style sheet. The pages therefore load `assets/site.css`, `assets/icons.js` and `assets/site.js` with a version in the address (`?v=20261210e`): change that date in all four pages whenever one of those three files changes.
 
 ## Calls to action
 

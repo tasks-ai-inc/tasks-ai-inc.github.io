@@ -632,7 +632,7 @@ footer.site .mark img { filter: none }
 
 .h-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 20px }
 .h-hero .h-row .h-lead { margin: 0; flex: 1 1 auto; max-width: none }
-.h-hero .h-row .h-ctas { margin-top: 0; flex: none }
+.h-hero .h-row .h-ctas { margin-top: 0; flex: 1 0 100%; justify-content: center }
 .pillars { margin-top: 36px }
 .h-hero { padding-block: 36px 24px }
 .h-hero .h-kicker { margin-bottom: 18px }
