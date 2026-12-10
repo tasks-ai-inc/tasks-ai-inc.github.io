@@ -109,7 +109,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261210e">
+<link rel="stylesheet" href="assets/site.css?v=20261210f">
 </head>
 <body>
 
@@ -474,6 +474,36 @@
   </section>
 </div>
 
+<!-- ================= CONTACT ================= -->
+<div data-view="contact">
+  <section class="band tight">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start" id="ct-wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow">Contact</div>
+        <h2>Talk to us.</h2>
+        <p class="lead">A question, an invoice, a security review, or joining us as an implementation builder. Tell us what you need.</p>
+      </div>
+      <form class="calc acc-form" id="ct-form" novalidate>
+        <div class="hp" aria-hidden="true"><label for="c-site">Leave this field empty<input id="c-site" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="inputs" style="grid-column:1/-1">
+          <label for="c-name">Full name<input id="c-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="c-company">Company <span class="hint">optional</span><input id="c-company" name="company" type="text" autocomplete="organization"></label>
+          <label for="c-topic">What is it about?<select id="c-topic" name="topic"><option>A general question</option><option>Sales or pricing</option><option>An invoice or billing</option><option>A security or privacy question</option><option>Joining as an implementation builder</option><option>Press or partnership</option><option>Something else</option></select></label>
+          <label for="c-msg">Your message<textarea id="c-msg" name="message" rows="5" required></textarea></label>
+          <p class="warn" id="c-err" hidden></p>
+          <div><button class="btn primary big" type="submit">Send<i data-lucide="arrow-right"></i></button></div>
+        </div>
+      </form>
+      <div class="tile" id="ct-done" hidden style="grid-column:2">
+        <span class="k">Message received</span><h3>Thanks, we'll be in touch.</h3>
+        <p>We'll reply to <b id="ct-done-mail"></b>.</p>
+        <p class="muted" id="ct-note" hidden>The message may not have gone through. Please try again in a few minutes.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= COMPANY ================= -->
 <div data-view="company">
   <section class="band tight">
@@ -481,15 +511,15 @@
       <div class="sec-head">
         <div class="eyebrow">About</div>
         <h2>Talk to us.</h2>
-        <div class="h-ctas" style="margin-top:24px"><a class="btn primary big" href="#access">Talk to us<i data-lucide="arrow-right"></i></a></div>
+        <div class="h-ctas" style="margin-top:24px"><a class="btn primary big" href="#contact">Talk to us<i data-lucide="arrow-right"></i></a></div>
       </div>
       <div class="grid2">
         <div class="tile"><span class="k">Contact</span><h3>Get in touch</h3>
-          <p>Sales, invoices, security questions, or a demo on your own work. Send us a message with the form.</p>
-          <p><a href="#access">Open the form</a></p></div>
+          <p>Sales, invoices, security questions, or anything else. To see a demo on your own work, use Book a demo.</p>
+          <p><a href="#contact">Open the form</a></p></div>
         <div class="tile"><span class="k">Implementation builders</span><h3>Build with us</h3>
-          <p>Help us or our customers turn AI workflows into production reality. Reach out to join Tasks.ai as an implementation builder.</p>
-          <p><a href="#access">Reach out</a></p></div>
+          <p>Help our customers, or yours, turn AI workflows into production reality. Reach out to join Tasks.ai as an implementation builder.</p>
+          <p><a href="#contact">Reach out</a></p></div>
       </div>
     </div>
   </section>
@@ -505,11 +535,11 @@
       <div><h4>About</h4><a href="#company">About us</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a></div>
     </div>
-    <div class="base"><span>© 2026 Tasks.AI Inc.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="#access">Contact</a></span></div>
+    <div class="base"><span>© 2026 Tasks.AI Inc.</span><span><a href="privacy.html">Privacy Policy</a> · <a href="#contact">Contact</a></span></div>
   </div>
 </footer>
 
-<script src="assets/icons.js?v=20261210e"></script>
+<script src="assets/icons.js?v=20261210f"></script>
 <script>
 (() => {
   const views = [...document.querySelectorAll("[data-view]")];
@@ -574,10 +604,31 @@
     af.hidden = true; $("acc-done").hidden = false;
     if ($("a-site").value) return; // a robot filled the hidden field: show the confirmation, send nothing
     const EP = "https://script.google.com/macros/s/AKfycbxRj8Cb8A50flGMChR2IGpTr-zLPoRDin7xzKL31nbapx0CKDRHtPm5dpNOlqGuqnmW7A/exec";
-    const reason = `Role: ${v("a-role") || "-"} | Company size: ${v("a-size") || "-"} | ${v("a-msg") || "-"}`;
+    const reason = `DEMO REQUEST | Role: ${v("a-role") || "-"} | Company size: ${v("a-size") || "-"} | ${v("a-msg") || "-"}`;
     fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ companyName: v("a-company"), name: v("a-name"), email: v("a-email"), reason, source: "website-demo-request" }) })
       .catch(() => { $("acc-mail-note").hidden = false; });
+  });
+
+  // Contact form
+  const cf = $("ct-form");
+  cf.addEventListener("submit", e => {
+    e.preventDefault();
+    const req = ["c-name", "c-email", "c-msg"].map($);
+    let bad = null;
+    req.forEach(el => { const ok = el.value.trim() && (el.type !== "email" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.setAttribute("aria-invalid", String(!ok)); if (!ok && !bad) bad = el; });
+    const err = $("c-err");
+    if (bad) { err.textContent = "Please fill in your name, a valid email and your message."; err.hidden = false; bad.focus(); return; }
+    err.hidden = true;
+    const v = id => $(id).value.trim();
+    $("ct-done-mail").textContent = v("c-email");
+    cf.hidden = true; $("ct-done").hidden = false;
+    if ($("c-site").value) return; // a robot filled the hidden field: show the confirmation, send nothing
+    const EP = "https://script.google.com/macros/s/AKfycbxRj8Cb8A50flGMChR2IGpTr-zLPoRDin7xzKL31nbapx0CKDRHtPm5dpNOlqGuqnmW7A/exec";
+    const reason = `CONTACT MESSAGE | Topic: ${v("c-topic")} | ${v("c-msg")}`;
+    fetch(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ companyName: v("c-company"), name: v("c-name"), email: v("c-email"), reason, source: "website-contact" }) })
+      .catch(() => { $("ct-note").hidden = false; });
   });
 
 })();
@@ -689,5 +740,5 @@
 })();
 
 </script>
-<script src="assets/site.js?v=20261210e"></script>
+<script src="assets/site.js?v=20261210f"></script>
 </body></html>
