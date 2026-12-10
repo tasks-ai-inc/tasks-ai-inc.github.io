@@ -783,6 +783,17 @@ footer.site .mark img { filter: none }
 /* ---------- Book a demo: the product video beside the form ---------- */
 .acc-video { margin-top: 32px; display: grid; gap: 10px }
 .demo-video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #07080C; border-radius: var(--r-lg); box-shadow: var(--shadow) }
+
+/* ---------- Screens taken from the product demo ---------- */
+.shot { margin: 0; display: grid; gap: 10px; align-content: start }
+.shot figcaption b { color: var(--ink); font-weight: 600 }
+.screens { padding-block: 40px 0 }
+.screens-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 24px; align-items: start }
+@media (max-width: 860px) { .screens-grid { grid-template-columns: minmax(0, 1fr) } }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-md); box-shadow: var(--shadow) }
+.shot figcaption { font-size: 13.5px; color: var(--ink-3) }
+.shot.wide { max-width: 920px; margin-inline: auto }
+.sec-shot { padding-block: 8px 24px }
 </style>
 </head>
 <body>
@@ -965,6 +976,15 @@ footer.site .mark img { filter: none }
         <div class="obs reveal"><b>One provider is a dependency</b><p>Change AI provider whenever you want, and see what each choice costs.</p></div>
         <div class="obs reveal"><b>Delegating means being able to check</b><p>Every run shows what it says it did, next to its record.</p></div>
         <div class="obs reveal"><b>AI must not act behind your back</b><p>You define what a task may do. Anything else asks you first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens">
+    <div class="wrap">
+      <div class="screens-grid">
+        <figure class="shot"><img src="assets/shots/02-asks-first.jpg" alt="A task asks before it reaches a site it does not list: allow the site, allow its domain, allow any site, or no" width="600" height="480" loading="lazy"><figcaption><b>It asks first.</b> A task asks before it reaches a site it does not list.</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/03-where-it-runs.jpg" alt="A task's settings: it runs only on people's own computers, or in the cloud too" width="1000" height="640" loading="lazy"><figcaption><b>You choose where it runs.</b> Each task says where it may run.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1283,6 +1303,12 @@ footer.site .mark img { filter: none }
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec-shot">
+    <div class="wrap">
+      <figure class="shot wide"><img src="assets/shots/04-what-it-reported.jpg" alt="A finished run: what it reported, the file it delivered, its duration and cost" width="1610" height="970" loading="lazy"><figcaption>Every run shows what it says it did, its cost, and what it delivered, next to its record.</figcaption></figure>
     </div>
   </section>
 
